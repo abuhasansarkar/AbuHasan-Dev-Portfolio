@@ -7,8 +7,8 @@ export const contactFormSchema = z.object({
   projectType: z.string().trim().min(1, "Please choose a service").max(80),
   budget: z.string().trim().max(80).optional().default("Flexible / Discussion"),
   timeline: z.string().trim().max(80).optional().default("Flexible"),
-  projectLink: z.string().trim().max(250).optional().or(z.literal("")),
-  message: z.string().trim().min(10, "Please tell us a little more about your project (at least 10 characters)").max(3000, "Please keep it under 3000 characters"),
+  projectLink: z.string().trim().max(250).url("Enter a complete URL").regex(/^https?:\/\//i, "Use an HTTP or HTTPS link").optional().or(z.literal("")),
+  message: z.string().trim().min(10, "Please tell me a little more about your project (at least 10 characters)").max(3000, "Please keep it under 3000 characters"),
   /**
    * Cloudflare Turnstile token. Optional here (the challenge only renders when
    * configured); the server action decides whether a missing token is acceptable.

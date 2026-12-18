@@ -23,11 +23,12 @@ const sectionToNav: Record<SectionId, string> = {
   why: "/#process",
   testimonials: "/#process",
   blog: "/#blog",
-  faq: "/#blog",
+  faq: "/#contact",
   contact: "/#contact",
 };
 
-export function Navbar({ ctaLabel, name }: { ctaLabel: string; name: string }) {
+export function Navbar({ ctaLabel, name, showBlog = true }: { ctaLabel: string; name: string; showBlog?: boolean }) {
+  const links = navLinks.filter(link => showBlog || link.href !== "/#blog");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const active = useActiveSection(sectionIds) as SectionId;
@@ -69,7 +70,7 @@ export function Navbar({ ctaLabel, name }: { ctaLabel: string; name: string }) {
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 rounded-full border border-border/50 bg-secondary/40 p-1 backdrop-blur-md lg:flex">
-            {navLinks.map((link) => {
+            {links.map((link) => {
               const isActive = activeHref === link.href;
               return (
                 <a
@@ -126,7 +127,7 @@ export function Navbar({ ctaLabel, name }: { ctaLabel: string; name: string }) {
         </div>
       </header>
 
-      <MobileMenu open={open} onClose={close} links={navLinks} ctaLabel={ctaLabel} activeHref={activeHref} />
+      <MobileMenu open={open} onClose={close} links={links} ctaLabel={ctaLabel} activeHref={activeHref} />
     </>
   );
 }

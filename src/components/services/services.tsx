@@ -25,7 +25,7 @@ export function Services({ services, error }: { services: Service[]; error?: boo
         </div>
 
         {services.length === 0 ? (
-          <EmptyState className="mt-14" title={error ? "Services are temporarily unavailable" : "No services published yet"} description={error ? "The database could not be reached. Please refresh in a moment." : "Add services from the admin dashboard."} />
+          <EmptyState className="mt-14" title={error ? "Services are temporarily unavailable" : "No services published yet"} description={error ? "Please try again in a moment or contact me directly." : "Contact me to discuss your project."} />
         ) : (
           <Reveal stagger={0.08} className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-20 xl:grid-cols-3">
             {services.map((service, i) => (

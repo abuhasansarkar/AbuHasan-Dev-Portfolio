@@ -9,13 +9,13 @@ export const siteSettings = {
     tagline: "Full-Stack Web Developer · WordPress · UI/UX",
     location: "Working with local and international clients",
     availability: "Available for new projects",
-    avatar: "/demo/avatar.svg",
+    avatar: "/abuhasan.jpg",
   },
   hero: {
     label: "Full-Stack Web Developer · WordPress · UI/UX",
-    headline: "Building digital experiences that turn attention into action.",
+    headline: "I build WordPress sites and custom web apps.",
     subheadline:
-      "Full-Stack Web Developer, WordPress Designer & Developer, and UI/UX Designer helping businesses and agencies build fast, conversion-focused websites.",
+      "I help service businesses and agencies turn designs into fast websites where customers can book, buy or request a quote.",
     primaryCta: { label: "View My Work", href: "#work" },
     secondaryCta: { label: "Start a Project", href: "#contact" },
     tertiaryLink: { label: "Explore Services", href: "#services" },
@@ -50,17 +50,17 @@ export const siteSettings = {
   },
   stats: [
     { value: "4+", label: "Years Experience", numeric: 4, suffix: "+" },
-    { value: "50+", label: "High-Conversion Websites & Landing Pages in Recent Work", numeric: 50, suffix: "+" },
+    { value: "50+", label: "Websites & landing pages", numeric: 50, suffix: "+" },
     { value: "Multiple", label: "Industries & Business Types" },
     { value: "Local + International", label: "Client Experience" },
   ],
   social: {
-    linkedin: "https://www.linkedin.com/",
-    github: "https://github.com/",
-    upwork: "https://www.upwork.com/",
+    linkedin: "https://www.linkedin.com/in/abuhasansarkar/",
+    github: "https://github.com/abuhasansarkar",
+    upwork: "https://www.upwork.com/freelancers/~01fd7a157b893a8f14",
     dribbble: "",
     behance: "",
-    email: "",
+    email: "abuhasansarkar@gmail.com",
   },
   cta: {
     navLabel: "Let's Work Together",
@@ -101,6 +101,6 @@ export const siteSettings = {
       "UI/UX designer",
       "website performance optimization",
     ],
-    ogImage: "/og-default.png",
+    ogImage: "/opengraph-image",
   },
 } as const;

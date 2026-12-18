@@ -14,10 +14,10 @@ export function Work({ projects, error }: { projects: ProjectWithImages[]; error
           eyebrow="Selected Work"
           title="Websites built to look better, perform better, and convert better."
           highlight={["convert"]}
-          description="A selection of recent projects across service businesses, education, health and technology. Open any project for the full case study."
+          description="Client projects and design studies across service businesses, education, health and technology. Open any project for the full case study."
         />
         {projects.length === 0 ? (
-          <EmptyState className="mt-14" title={error ? "Projects are temporarily unavailable" : "No projects published yet"} description={error ? "The database could not be reached. Please refresh in a moment." : "Publish projects from the admin dashboard to show them here."} />
+          <EmptyState className="mt-14" title={error ? "Projects are temporarily unavailable" : "No projects published yet"} description={error ? "Please try again in a moment or contact me directly." : "Contact me to discuss your project."} />
         ) : (
           <WorkGrid projects={projects} />
         )}

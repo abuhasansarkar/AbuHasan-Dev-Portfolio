@@ -21,6 +21,7 @@ type ProjectCardProps = {
 export function ProjectCard({ project, index, wide, onOpen, className }: ProjectCardProps) {
   const ref = useRef<HTMLElement>(null);
   const [imgError, setImgError] = useState(false);
+  const isScreenshot = project.coverImage.startsWith("/case-studies/") || project.coverImage.startsWith("/creatiqo/");
   const detailHref = `/work/${project.slug}`;
 
   /** JS overlay handles the click (instant case study); href keeps SEO + no-JS working. */
@@ -63,15 +64,24 @@ export function ProjectCard({ project, index, wide, onOpen, className }: Project
       >
         <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-secondary/35 p-3 sm:p-5 lg:p-7 backdrop-blur-xs transition-all duration-500 ease-[var(--ease-standard)] [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] group-hover:border-accent/40 group-hover:shadow-[0_20px_50px_-15px_hsl(var(--accent)/0.15)]">
           <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: `radial-gradient(800px circle at 30% 0%, ${project.accentColor ?? "hsl(var(--accent))"}28, transparent 55%)` }} aria-hidden />
-          <BrowserFrame url={project.projectUrl || `${project.slug}.com`} accent={project.accentColor} className="translate-y-2 transition-transform duration-500 ease-[var(--ease-standard)] group-hover:translate-y-0">
-            <div className={cn("relative w-full overflow-hidden bg-background", wide ? "aspect-[16/10]" : "aspect-[4/3]")}>
+          <BrowserFrame url={project.projectUrl || project.client} accent={project.accentColor} className="translate-y-2 transition-transform duration-500 ease-[var(--ease-standard)] group-hover:translate-y-0">
+            <div className={cn("relative w-full overflow-hidden bg-background", project.coverImage.startsWith("/projects/") ? "aspect-[12/7]" : wide && !isScreenshot ? "aspect-[16/10]" : "aspect-[4/3]")}>
               {imgError ? (
                 <div className="flex size-full items-center justify-center text-xs text-muted-foreground">Preview unavailable</div>
+              ) : isScreenshot ? (
+                <Image
+                  src={project.coverImage}
+                  alt={`${project.client} website preview`}
+                  fill
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="object-cover object-top"
+                  onError={() => setImgError(true)}
+                />
               ) : (
                 <Parallax className="absolute inset-x-0 top-[-7%] h-[114%] w-full" strength={16} as="div">
                 <Image
                   src={project.coverImage}
-                  alt={`${project.title} website preview`}
+                  alt={`${project.title} project cover`}
                   fill
                   sizes={wide ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
                   className="object-cover object-top transition-transform duration-700 ease-[var(--ease-standard)] group-hover:scale-[1.04]"
@@ -93,6 +103,7 @@ export function ProjectCard({ project, index, wide, onOpen, className }: Project
           <span className="font-mono text-xs font-semibold text-accent tabular-nums">{String(index + 1).padStart(2, "0")}</span>
           <span aria-hidden className="text-border">·</span>
           <span className="rounded-full bg-secondary/70 px-2.5 py-0.5 text-foreground/80">{project.industry}</span>
+          {project.services.includes("Design study") && <span>Design study</span>}
           {project.year && (
             <>
               <span aria-hidden className="text-border">·</span>

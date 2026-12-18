@@ -64,6 +64,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Test portfolio data, forms and sessions
+        run: npm test
+
       - name: Lint
         run: npm run lint
 

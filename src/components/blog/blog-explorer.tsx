@@ -26,8 +26,13 @@ export function BlogExplorer({ posts, categories }: { posts: PostWithCategory[];
 
   // Deep link support (#post=slug)
   useEffect(() => {
-    const hash = window.location.hash.replace("#", "");
-    if (hash.startsWith(HASH_KEY)) setActiveSlug(decodeURIComponent(hash.slice(HASH_KEY.length)));
+    const syncHash = () => {
+      const hash = window.location.hash.slice(1);
+      setActiveSlug(hash.startsWith(HASH_KEY) ? hash.slice(HASH_KEY.length) : null);
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
   }, []);
 
   const openPost = useCallback((slug: string) => {

@@ -1,3 +1,4 @@
+import { CreatiqoCredit } from "@/components/portfolio/creatiqo";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { BrowserFrame } from "@/components/portfolio/browser-frame";
@@ -50,17 +51,21 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
     <>
       {/* Hero image */}
       <div className="mt-12 rounded-2xl border border-border bg-secondary/40 p-3 sm:p-6 lg:p-10">
-        <BrowserFrame url={project.projectUrl || `${project.slug}.com`} accent={project.accentColor}>
-          <div className="relative aspect-[16/9] w-full bg-background">
-            <Image src={project.coverImage} alt={`${project.title} website preview`} fill sizes="100vw" className="object-cover object-top" loading="lazy" />
+        <BrowserFrame url={project.projectUrl || project.client} accent={project.accentColor}>
+          <div className={project.coverImage.startsWith("/creatiqo/") ? "relative aspect-[4/3] w-full" : "relative aspect-[16/9] w-full bg-background"}>
+            <Image src={project.coverImage} alt={`${project.title} project cover`} fill sizes="100vw" className="object-cover object-top" loading="lazy" />
           </div>
         </BrowserFrame>
+        {project.coverImage.startsWith("/creatiqo/") && <div className="mt-4 flex flex-wrap justify-between gap-3">
+          <CreatiqoCredit />
+          <a href={project.coverImage} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">View full image</a>
+        </div>}
       </div>
 
       {/* Overview facts */}
-      <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-8 md:grid-cols-4">
+      <dl className={`mt-12 grid grid-cols-2 gap-6 border-t border-border pt-8 ${project.year ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
         <div>
-          <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Client</dt>
+          <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Brand</dt>
           <dd className="mt-2 font-medium">{project.client}</dd>
         </div>
         <div>
@@ -71,10 +76,10 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
           <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Scope</dt>
           <dd className="mt-2 font-medium">{project.category}</dd>
         </div>
-        <div>
+        {project.year && <div>
           <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Year</dt>
-          <dd className="mt-2 font-medium">{project.year ?? "—"}</dd>
-        </div>
+          <dd className="mt-2 font-medium">{project.year}</dd>
+        </div>}
       </dl>
 
       <div className="mt-8">
@@ -102,7 +107,7 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
             </ul>
           </Block>
         )}
-        <Block label="Technologies">
+        {project.technologies.length > 0 && <Block label="Technologies">
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((t) => (
               <Badge key={t} className="px-3 py-1 text-sm">
@@ -110,27 +115,32 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
               </Badge>
             ))}
           </div>
-        </Block>
+        </Block>}
         {project.images.length > 0 && (
-          <Block label="Screenshots">
-            <div className="grid gap-6">
-              {project.images.map((img) => (
+          <section className="border-t border-border py-10">
+            <h3 className="mb-6 text-xs uppercase tracking-[0.22em] text-muted-foreground">Page details</h3>
+            <div className="grid items-start gap-8 md:grid-cols-2">
+              {project.images.map((img, index) => (
                 <figure key={img.id}>
-                  <BrowserFrame url={project.projectUrl || `${project.slug}.com`} accent={project.accentColor}>
-                    <div className="relative aspect-[16/10] w-full bg-background">
-                      <Image src={img.url} alt={img.alt} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover object-top" />
-                    </div>
-                  </BrowserFrame>
+                  <a href={img.url} target="_blank" rel="noopener noreferrer" className="group block">
+                    <span className="mb-3 flex justify-between text-sm font-medium">
+                      <span>View {index + 1}</span>
+                      <span className="underline underline-offset-4 group-hover:text-accent">Open full size ↗</span>
+                    </span>
+                    {/* Preserve the natural proportions of uploaded screenshots. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={img.url} alt={img.alt} loading="lazy" className="h-auto w-full rounded-xl border border-border" />
+                  </a>
                   {img.caption && <figcaption className="mt-3 text-sm text-muted-foreground">{img.caption}</figcaption>}
                 </figure>
               ))}
             </div>
-          </Block>
+          </section>
         )}
-        <Block label="Result">
+        <Block label="Design outcome">
           <Paragraphs text={project.results} />
         </Block>
-        <Block label="Services delivered">
+        <Block label="Scope of work">
           <ul className="flex flex-wrap gap-2">
             {project.services.map((s) => (
               <li key={s}>
@@ -142,6 +152,7 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
           </ul>
         </Block>
       </div>
+
     </>
   );
 }

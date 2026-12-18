@@ -23,6 +23,17 @@ import { getActiveServices } from "@/lib/data/services";
 import { getFeaturedTestimonials } from "@/lib/data/testimonials";
 import { getSiteSettings } from "@/lib/settings/get-settings";
 
+export async function generateMetadata() {
+  const { seo } = await getSiteSettings();
+  const images = seo.ogImage && seo.ogImage !== "/og-default.png" ? [seo.ogImage] : ["/opengraph-image"];
+  return {
+    title: { absolute: seo.title }, description: seo.description, keywords: seo.keywords,
+    alternates: { canonical: "/" },
+    openGraph: { title: seo.title, description: seo.description, images, url: "/" },
+    twitter: { card: "summary_large_image" as const, title: seo.title, description: seo.description, images },
+  };
+}
+
 export default async function HomePage() {
   const [settings, services, projects, testimonials, posts, categories] = await Promise.all([
     getSiteSettings(),
@@ -33,12 +44,15 @@ export default async function HomePage() {
     getBlogCategories(),
   ]);
 
+  const showBlog = posts.data.length > 0;
+  const formEnabled = Boolean(process.env.DATABASE_URL) && !projects.error &&
+    Boolean(process.env.TURNSTILE_SECRET_KEY) === Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-foreground">
         Skip to content
       </a>
-      <Navbar ctaLabel={settings.cta.navLabel} name={settings.profile.name} />
+      <Navbar showBlog={showBlog} ctaLabel={settings.cta.navLabel} name={settings.profile.name} />
       <ScrollProgress />
       <main id="main" className="flex-1">
         <Hero hero={settings.hero} availability={settings.profile.availability} />
@@ -51,13 +65,13 @@ export default async function HomePage() {
         <Transformation />
         <Process />
         <Why />
-        <Testimonials testimonials={testimonials.data} error={testimonials.error} />
-        <Blog posts={posts.data} categories={categories.data} error={posts.error || categories.error} />
+        {testimonials.data.length > 0 && <Testimonials testimonials={testimonials.data} error={testimonials.error} />}
+        {showBlog && <Blog posts={posts.data} categories={categories.data} error={posts.error || categories.error} />}
         <Faq />
         <CtaBanner cta={settings.cta} />
-        <Contact contact={settings.contact} social={settings.social} availability={settings.profile.availability} profile={settings.profile} />
+        <Contact formEnabled={formEnabled} contact={settings.contact} social={settings.social} profile={settings.profile} />
       </main>
-      <Footer profile={settings.profile} social={settings.social} />
+      <Footer showBlog={showBlog} profile={settings.profile} social={settings.social} />
       <CustomCursor />
     </>
   );

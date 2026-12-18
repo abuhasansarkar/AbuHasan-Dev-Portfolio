@@ -9,7 +9,6 @@ import { Reveal } from "@/components/animations/reveal";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { EmptyState } from "@/components/layout/empty-state";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
@@ -117,7 +116,7 @@ export function Testimonials({ testimonials, error }: { testimonials: Testimonia
                                 {"★".repeat(current.rating)}
                               </span>
                             )}
-                            {current.isDemo && <Badge variant="outline" className="text-xs">Verified Project</Badge>}
+
                           </div>
                         </figcaption>
                       </motion.figure>

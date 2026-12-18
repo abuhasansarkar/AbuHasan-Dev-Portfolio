@@ -1,0 +1,79 @@
+﻿import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import { randomBytes } from "node:crypto";
+import { projects } from "../prisma/seed-data/projects";
+import { services } from "../prisma/seed-data/services";
+import { siteSettings } from "../prisma/seed-data/settings";
+import { projectSchema, serviceSchema, imagePath } from "../src/lib/validation/admin";
+import { settingsSchema } from "../src/lib/settings/schema";
+import { contactFormSchema } from "../src/lib/validation/contact";
+import { signSessionToken, verifySessionToken } from "../src/lib/auth/token";
+
+test("every project has a distinct route, a usable cover and valid admin fields", () => {
+  assert.ok(projects.length >= 15);
+  assert.equal(new Set(projects.map(p => p.slug)).size, projects.length);
+  for (const project of projects) {
+    projectSchema.parse({ projectUrl: "", ...project });
+    if (project.coverImage.startsWith("/")) {
+      assert.ok(existsSync("public" + project.coverImage), project.slug);
+    }
+  }
+});
+
+test("settings, portrait, resume and service records are usable", () => {
+  settingsSchema.parse(siteSettings);
+  assert.ok(existsSync("public" + siteSettings.profile.avatar));
+  assert.equal(readFileSync("public/abuhasan-cv.pdf").subarray(0, 5).toString(), "%PDF-");
+  for (const service of services) serviceSchema.parse({ active: true, ...service });
+});
+
+test("contact form accepts optional links and rejects invalid details", () => {
+  const form = { name: "Test User", email: "test@example.com", projectType: "Landing page", message: "A new course website." };
+  for (const projectLink of ["", "https://example.com/project", undefined]) {
+    contactFormSchema.parse({ ...form, projectLink });
+  }
+  for (const invalid of [{ message: "Hi" }, { email: "bad" }, { projectType: "" }, { projectLink: "javascript:void(0)" }]) {
+    assert.equal(contactFormSchema.safeParse({ ...form, ...invalid }).success, false);
+  }
+});
+
+test("image paths match the supported hosting options", () => {
+  for (const src of ["/abuhasan.jpg", "https://ik.imagekit.io/user/x.jpg", "https://demo.public.blob.vercel-storage.com/a.png"]) {
+    imagePath.parse(src);
+  }
+  for (const src of ["//example.com/a.png", "https://example.com/a.png", "data:text/plain,hello"]) {
+    assert.equal(imagePath.safeParse(src).success, false);
+  }
+});
+
+test("admin sessions validate only with the signing secret", async () => {
+  const original = process.env.AUTH_SECRET;
+  try {
+    process.env.AUTH_SECRET = randomBytes(32).toString("hex");
+    const payload = { sub: "test", name: "Test", email: "test@example.com" };
+    const token = await signSessionToken(payload);
+    assert.deepEqual(await verifySessionToken(token), payload);
+    process.env.AUTH_SECRET = randomBytes(32).toString("hex");
+    assert.equal(await verifySessionToken(token), null);
+  } finally {
+    if (original === undefined) delete process.env.AUTH_SECRET;
+    else process.env.AUTH_SECRET = original;
+  }
+});
+
+test("case studies include all 44 distinct screenshots in reading order", () => {
+  const galleries = projects.filter(p => p.images.length);
+  assert.equal(galleries.length, 22);
+  const urls = new Set<string>();
+  for (const project of galleries) {
+    assert.equal(project.images.length, 2);
+    project.images.forEach((image, index) => {
+      assert.ok(image.url.startsWith(`/case-studies/${project.slug}/${index ? "details" : "intro"}.`));
+      assert.ok(existsSync("public" + image.url));
+      assert.ok(image.caption && image.alt.includes(project.client));
+      urls.add(image.url);
+    });
+  }
+  assert.equal(urls.size, 44);
+});

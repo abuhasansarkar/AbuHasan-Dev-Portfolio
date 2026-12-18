@@ -7,7 +7,14 @@ const slug = z
   .max(120)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens only");
 
-const imagePath = z.string().trim().max(500).refine((v) => v === "" || v.startsWith("/") || /^https?:\/\//.test(v), "Use an absolute URL or a path starting with /");
+export const imagePath = z.string().trim().max(500).refine((value) => {
+  if (!value) return true;
+  if (value.startsWith("/")) return !value.startsWith("//") && !value.includes("\\");
+  if (!URL.canParse(value)) return false;
+  const url = new URL(value);
+  return url.protocol === "https:" && !url.username && !url.password && !url.port &&
+    (url.hostname === "ik.imagekit.io" || url.hostname.endsWith(".public.blob.vercel-storage.com"));
+}, "Use a local path, an ImageKit image or a Vercel Blob URL.");
 
 export const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email"),

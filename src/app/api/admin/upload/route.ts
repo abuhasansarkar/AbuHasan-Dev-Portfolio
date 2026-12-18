@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   // Same-origin check (CSRF hardening for the multipart endpoint)
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
-  if (origin && host && new URL(origin).host !== host) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (origin && (!host || !URL.canParse(origin) || new URL(origin).host !== host)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
@@ -39,13 +39,23 @@ export async function POST(request: Request) {
   if (!ALLOWED.has(file.type)) return NextResponse.json({ error: "Unsupported file type" }, { status: 415 });
   if (file.size > MAX_BYTES) return NextResponse.json({ error: "File is larger than 5 MB" }, { status: 413 });
 
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const signature = buffer.subarray(0, 12).toString("hex");
+  const matches: Record<string, boolean> = {
+    "image/jpeg": signature.startsWith("ffd8ff"),
+    "image/png": signature.startsWith("89504e470d0a1a0a"),
+    "image/gif": /^47494638(37|39)61/.test(signature),
+    "image/webp": /^52494646.{8}57454250/.test(signature),
+    "image/avif": /^.{8}66747970617669(66|73)/.test(signature),
+  };
+  if (!matches[file.type]) return NextResponse.json({ error: "File content does not match its image type" }, { status: 415 });
+
   const filename = `${Date.now()}-${randomUUID().slice(0, 8)}.${EXT[file.type] ?? "bin"}`;
 
   try {
     // 1. Primary storage: ImageKit
-    if (process.env.IMAGEKIT_PRIVATE_KEY || process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY) {
+    if (process.env.IMAGEKIT_PRIVATE_KEY) {
       const { uploadToImageKit } = await import("@/lib/imagekit/server");
-      const buffer = Buffer.from(await file.arrayBuffer());
       const customFolder = form?.get("folder")?.toString();
 
       const result = await uploadToImageKit({
@@ -83,12 +93,12 @@ export async function POST(request: Request) {
 
     const dir = path.join(process.cwd(), "public", "uploads");
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, filename), Buffer.from(await file.arrayBuffer()));
+    await writeFile(path.join(dir, filename), buffer);
     return NextResponse.json({ url: `/uploads/${filename}` });
   } catch (err) {
     console.error("[upload] failed:", err instanceof Error ? err.message : err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Upload failed" },
+      { error: "Upload failed. Check the storage configuration." },
       { status: 500 }
     );
   }

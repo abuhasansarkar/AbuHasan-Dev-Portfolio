@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Loader2, RotateCcw, TriangleAlert, ChevronDown, Zap, Link as LinkIcon } from "lucide-react";
 import { toast } from "sonner";
 import { submitContact, type ContactState } from "@/app/actions/contact";
@@ -48,9 +48,14 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
   const [selectedTimeline, setSelectedTimeline] = useState<string>(timelineOptions[1] ?? "2 – 4 weeks");
   const [turnstileToken, setTurnstileToken] = useState("");
 
+  const [challengeKey, setChallengeKey] = useState(0);
   const errors = { ...clientErrors, ...(state.errors ?? {}) };
 
   useEffect(() => {
+    if (state.status !== "idle") {
+      setTurnstileToken("");
+      setChallengeKey(key => key + 1);
+    }
     if (state.status === "success") {
       setSubmitted(true);
       formRef.current?.reset();
@@ -61,10 +66,12 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
   }, [state]);
 
   const validateClient = (e: React.FormEvent<HTMLFormElement>) => {
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    e.preventDefault();
+    if (pending) return;
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData.entries());
     const parsed = contactFormSchema.safeParse(data);
     if (!parsed.success) {
-      e.preventDefault();
       const errs = fieldErrorsFromZod(parsed.error);
       setClientErrors(errs);
       const first = Object.keys(errs)[0];
@@ -72,6 +79,7 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
       return;
     }
     setClientErrors({});
+    startTransition(() => action(formData));
   };
 
   if (submitted && state.status === "success") {
@@ -143,6 +151,8 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
           <Input
             id="company"
             name="company"
+            aria-invalid={Boolean(errors.company)}
+            aria-describedby={errors.company ? "company-error" : undefined}
             placeholder="e.g. Acme Studio"
             className="h-12 rounded-xl border border-border/70 bg-secondary/40 px-4 text-sm placeholder:text-muted-foreground/60 transition-all duration-200 focus-visible:bg-background focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_hsl(var(--ring)/0.2)]"
           />
@@ -178,15 +188,14 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
         <label className="text-xs font-semibold text-foreground/85">
           Expected Budget (USD)
         </label>
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Expected Budget">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Expected Budget">
           {budgetRanges.map((range) => {
             const isSelected = selectedBudget === range;
             return (
               <button
                 key={range}
                 type="button"
-                role="radio"
-                aria-checked={isSelected}
+                aria-pressed={isSelected}
                 onClick={() => setSelectedBudget(range)}
                 className={cn(
                   "rounded-xl border px-3.5 py-2 text-xs font-medium transition-all duration-200",
@@ -207,15 +216,14 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
         <label className="text-xs font-semibold text-foreground/85">
           Desired Timeline
         </label>
-        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Desired Timeline">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Desired Timeline">
           {timelineOptions.map((option) => {
             const isSelected = selectedTimeline === option;
             return (
               <button
                 key={option}
                 type="button"
-                role="radio"
-                aria-checked={isSelected}
+                aria-pressed={isSelected}
                 onClick={() => setSelectedTimeline(option)}
                 className={cn(
                   "rounded-xl border px-3.5 py-2 text-xs font-medium transition-all duration-200",
@@ -235,8 +243,11 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
       <Field label="Project / Figma / Reference Link (optional)" name="projectLink" error={errors.projectLink}>
         <div className="relative">
           <Input
+            type="url"
             id="projectLink"
             name="projectLink"
+            aria-invalid={Boolean(errors.projectLink)}
+            aria-describedby={errors.projectLink ? "projectLink-error" : undefined}
             placeholder="https://figma.com/... or existing website URL"
             className="h-12 rounded-xl border border-border/70 bg-secondary/40 pl-10 pr-4 text-sm placeholder:text-muted-foreground/60 transition-all duration-200 focus-visible:bg-background focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_hsl(var(--ring)/0.2)]"
           />
@@ -250,7 +261,7 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
           id="message"
           name="message"
           rows={4}
-          placeholder="Tell us about your project goals, key problems to solve, and target audience..."
+          placeholder="Tell me about your project goals, key problems to solve, and target audience..."
           required
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
@@ -267,7 +278,7 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
 
       {/* Cloudflare Turnstile (renders only when a site key is configured) */}
       {publicEnv.turnstileSiteKey ? (
-        <TurnstileWidget siteKey={publicEnv.turnstileSiteKey} onTokenChange={setTurnstileToken} />
+        <TurnstileWidget key={challengeKey} siteKey={publicEnv.turnstileSiteKey} onTokenChange={setTurnstileToken} />
       ) : null}
 
       {/* Submit Area: Response Time Guarantee + Button */}
@@ -282,7 +293,7 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
         <Magnetic strength={0.3}>
           <button
             type="submit"
-            disabled={pending}
+            disabled={pending || (!!publicEnv.turnstileSiteKey && !turnstileToken)}
             data-cursor="cta"
             className="group/btn inline-flex items-center gap-3 rounded-full border border-accent/40 bg-accent py-2 pl-2 pr-6 text-sm font-semibold text-accent-foreground shadow-[0_4px_20px_-3px_hsl(var(--accent)/0.5)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_8px_30px_-4px_hsl(var(--accent)/0.6)] disabled:opacity-60"
           >
@@ -293,7 +304,7 @@ export function ContactForm({ contact }: { contact: SiteSettings["contact"] }) {
                 <ArrowUpRight className="size-4 stroke-[2.5]" aria-hidden />
               )}
             </span>
-            <span>{pending ? "Sending..." : "Send Message"}</span>
+            <span>{pending ? "Sending..." : contact.buttonLabel}</span>
           </button>
         </Magnetic>
       </div>

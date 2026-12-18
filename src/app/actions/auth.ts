@@ -36,7 +36,7 @@ export async function login(_prev: ActionState, formData: FormData): Promise<Act
   try {
     await ensureInitialAdmin();
     const admin = await prisma.admin.findUnique({ where: { email } });
-    const valid = admin ? await verifyPassword(parsed.data.password, admin.passwordHash) : false;
+    const valid = admin && parsed.data.password !== "ChangeThisImmediately123!" ? await verifyPassword(parsed.data.password, admin.passwordHash) : false;
     if (!admin || !valid) return { error: "Invalid email or password." };
 
     await createSession({ sub: admin.id, email: admin.email, name: admin.name });

@@ -8,6 +8,7 @@ import { CaseStudyBody } from "@/components/case-study/case-study-body";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/data/projects";
+import { getPublishedPosts } from "@/lib/data/posts";
 import { getSiteSettings } from "@/lib/settings/get-settings";
 import { siteConfig } from "@/lib/site";
 import { formatIsoDate } from "@/lib/utils";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `/work/${project.slug}`;
   const title = `${project.title} — Case Study`;
   const description = project.excerpt || siteConfig.description;
-  const images = [{ url: absoluteUrl(project.coverImage), width: 1200, height: 630, alt: `${project.title} website preview` }];
+  const images = [{ url: absoluteUrl(project.coverImage), alt: `${project.title} project cover` }];
 
   return {
     title,
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function WorkProjectPage({ params }: Props) {
   const { slug } = await params;
-  const [project, all, settings] = await Promise.all([loadProject(slug), getPublishedProjects(), getSiteSettings()]);
+  const [project, all, settings, posts] = await Promise.all([loadProject(slug), getPublishedProjects(), getSiteSettings(), getPublishedPosts()]);
   if (!project) notFound();
 
   const siblings = all.data ?? [];
@@ -95,7 +96,7 @@ export default async function WorkProjectPage({ params }: Props) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-foreground">
         Skip to content
       </a>
-      <Navbar ctaLabel={settings.cta.navLabel} name={settings.profile.name} />
+      <Navbar showBlog={posts.data.length > 0} ctaLabel={settings.cta.navLabel} name={settings.profile.name} />
       <main id="main" className="flex-1 pb-20 pt-24 md:pt-28">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
@@ -187,7 +188,7 @@ export default async function WorkProjectPage({ params }: Props) {
           </div>
         </div>
       </main>
-      <Footer profile={settings.profile} social={settings.social} />
+      <Footer showBlog={posts.data.length > 0} profile={settings.profile} social={settings.social} />
     </>
   );
 }

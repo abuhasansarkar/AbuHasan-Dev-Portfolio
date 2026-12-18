@@ -27,11 +27,12 @@ const cachedPublishedPosts = unstable_cache(
 );
 
 export async function getPublishedPosts(): Promise<PostListResult> {
+  if (!process.env.DATABASE_URL) return { data: [], error: false };
   return reviveDates(await cachedPublishedPosts());
 }
 
 export const getBlogCategories = unstable_cache(
-  async () => safeQuery<BlogCategory[]>(() => prisma.blogCategory.findMany({ orderBy: { sortOrder: "asc" } }), []),
+  async () => !process.env.DATABASE_URL ? { data: [], error: false } : safeQuery<BlogCategory[]>(() => prisma.blogCategory.findMany({ orderBy: { sortOrder: "asc" } }), []),
   ["blog-categories"],
   { tags: [TAGS.posts], revalidate: 3600 },
 );
@@ -53,6 +54,7 @@ const cachedPostBySlug = (slug: string) =>
   );
 
 export async function getPublishedPostBySlug(slug: string): Promise<PostResult> {
+  if (!process.env.DATABASE_URL) return { data: null, error: false };
   return reviveDates(await cachedPostBySlug(slug)());
 }
 

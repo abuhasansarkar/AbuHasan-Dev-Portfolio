@@ -4,8 +4,8 @@ import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { BeforeAfterSlider } from "./before-after-slider";
 
-const before = ["Outdated design", "Poor mobile experience", "Slow performance", "Unclear call to action", "Weak visual hierarchy"];
-const after = ["Modern, focused UI", "Responsive on every device", "Optimized load times", "Strong, repeated CTA", "Structure built for conversion"];
+const before = ["Outdated design", "Poor mobile experience", "Unclear call to action", "Weak visual hierarchy"];
+const after = ["Modern, focused UI", "Responsive on every device", "Strong, repeated CTA", "Structure built for conversion"];
 
 export function Transformation() {
   return (
@@ -17,9 +17,9 @@ export function Transformation() {
               id="transformation-title"
               number="05"
               eyebrow="Transformation"
-              title="Same business. Different website. Different results."
-              highlight={["different", "results"]}
-              description="Drag the divider to compare a typical starting point with the rebuilt version. Demo imagery, replaceable from the admin."
+              title="One page, two design approaches."
+              highlight={["design"]}
+              description="Move the slider to compare two example layouts and see how spacing, contrast and button placement change the page."
               titleClassName="lg:text-5xl"
             />
 

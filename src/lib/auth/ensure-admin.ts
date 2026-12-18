@@ -13,11 +13,11 @@ export async function ensureInitialAdmin() {
 
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
-  if (!email || !password) return;
+  if (!email || !password || password.length < 8) return;
 
   // Hardening: never bootstrap a known demo account in production.
   const isDemoCredential = email === "admin@example.com" || password === "ChangeThisImmediately123!";
-  if (process.env.NODE_ENV === "production" && isDemoCredential) {
+  if (isDemoCredential) {
     console.warn(
       "[auth] Refusing to create an admin account with known demo credentials in production. " +
         "Set real ADMIN_EMAIL / ADMIN_PASSWORD values in the environment first.",

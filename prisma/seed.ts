@@ -1,6 +1,6 @@
 import { PrismaClient, type Prisma } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { projects } from "./seed-data/projects";
+import { originalBriefs, projects } from "./seed-data/projects";
 import { categories, posts } from "./seed-data/posts";
 import { services } from "./seed-data/services";
 import { testimonials } from "./seed-data/testimonials";
@@ -9,8 +9,12 @@ import { siteSettings } from "./seed-data/settings";
 const prisma = new PrismaClient();
 
 async function seedAdmin() {
-  const email = (process.env.ADMIN_EMAIL ?? "admin@example.com").trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? "ChangeThisImmediately123!";
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password || password.length < 8 || email === "admin@example.com" || password === "ChangeThisImmediately123!") {
+    console.warn("Skipping admin creation. Configure ADMIN_EMAIL and ADMIN_PASSWORD with unique credentials.");
+    return;
+  }
   const name = process.env.ADMIN_NAME?.trim() || "AbuHasan";
 
   const existing = await prisma.admin.findUnique({ where: { email } });
@@ -21,7 +25,7 @@ async function seedAdmin() {
   await prisma.admin.create({
     data: { email, name, passwordHash: await bcrypt.hash(password, 12) },
   });
-  console.log(`✓ Admin created (${email}) – DEMO credentials, change before production`);
+  console.log(`✓ Admin created (${email})`);
 }
 
 async function seedSettings() {
@@ -70,8 +74,26 @@ async function seedBlog() {
 async function seedProjects() {
   for (const project of projects) {
     const { images, ...data } = project;
-    const existing = await prisma.project.findUnique({ where: { slug: data.slug } });
-    if (existing) continue;
+    const existing = await prisma.project.findUnique({ where: { slug: data.slug }, include: { images: true } });
+    if (existing) {
+      const original = originalBriefs.find(brief => brief.slug === data.slug);
+      if (original && !existing.images.length && images.length && [`/projects/${data.slug}.png`, data.coverImage].includes(existing.coverImage)) {
+        const { title, client, industry, category, excerpt, description, challenge, strategy, solution, results, accentColor } = data;
+        const updatedCopy = { title, client, industry, category, excerpt, description, challenge, strategy, solution, results, accentColor };
+        const unchanged = Object.keys(updatedCopy).every(key => {
+          const field = key as keyof typeof updatedCopy;
+          return existing[field] === original[field];
+        });
+        if (!unchanged) continue;
+        await prisma.project.update({
+          where: { id: existing.id, updatedAt: existing.updatedAt, images: { none: {} } },
+          data: { ...updatedCopy, coverImage: data.coverImage,
+            images: { create: images.map((img, sortOrder) => ({ ...img, sortOrder })) },
+          },
+        });
+      }
+      continue;
+    }
     await prisma.project.create({
       data: {
         ...data,
@@ -94,13 +116,14 @@ async function seedTestimonials() {
 
 async function main() {
   console.log("Seeding database…");
+  if (process.argv.includes("--projects-only")) return seedProjects();
   await seedAdmin();
   await seedSettings();
   await seedServices();
   await seedBlog();
   await seedProjects();
   await seedTestimonials();
-  console.log("Done. Run `npm run db:reset` for a clean re-seed.");
+  console.log("Seeding complete.");
 }
 
 main()

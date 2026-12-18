@@ -12,7 +12,7 @@ const socialLabels: Record<keyof Omit<SiteSettings["social"], "email">, string> 
   behance: "Behance",
 };
 
-export function Footer({ profile, social }: { profile: SiteSettings["profile"]; social: SiteSettings["social"] }) {
+export function Footer({ profile, social, showBlog = true }: { showBlog?: boolean; profile: SiteSettings["profile"]; social: SiteSettings["social"] }) {
   const socials = (Object.keys(socialLabels) as (keyof typeof socialLabels)[]).filter((k) => social[k]);
   const year = new Date().getFullYear();
 
@@ -45,7 +45,7 @@ export function Footer({ profile, social }: { profile: SiteSettings["profile"]; 
         <Reveal as="nav" aria-label="Footer" className="md:col-span-3" delay={0.15} y={24}>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Navigate</p>
           <ul className="mt-5 flex flex-col gap-3">
-            {navLinks.map((l) => (
+            {navLinks.filter(link => showBlog || link.href !== "/#blog").map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="link-underline text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
                   {l.label}

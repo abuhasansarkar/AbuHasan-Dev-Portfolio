@@ -1,6 +1,9 @@
 import { z } from "zod";
+import { imagePath } from "../validation/admin";
 
-const link = z.object({ label: z.string().min(1), href: z.string().min(1) });
+const externalLink = z.string().trim().url().regex(/^https?:\/\//i);
+const localLink = z.string().regex(/^(?:#|\/(?![\/\\]))/);
+const link = z.object({ label: z.string().min(1), href: z.union([localLink, externalLink, z.string().regex(/^(mailto:|tel:)/i)]) });
 
 export const profileSchema = z.object({
   name: z.string().min(1),
@@ -8,7 +11,7 @@ export const profileSchema = z.object({
   tagline: z.string().min(1),
   location: z.string().default(""),
   availability: z.string().default(""),
-  avatar: z.string().default(""),
+  avatar: imagePath.default(""),
 });
 
 export const heroSchema = z.object({
@@ -38,12 +41,12 @@ export const statSchema = z.object({
 export const statsSchema = z.array(statSchema);
 
 export const socialSchema = z.object({
-  linkedin: z.string().default(""),
-  github: z.string().default(""),
-  upwork: z.string().default(""),
-  dribbble: z.string().default(""),
-  behance: z.string().default(""),
-  email: z.string().default(""),
+  linkedin: externalLink.or(z.literal("")).default(""),
+  github: externalLink.or(z.literal("")).default(""),
+  upwork: externalLink.or(z.literal("")).default(""),
+  dribbble: externalLink.or(z.literal("")).default(""),
+  behance: externalLink.or(z.literal("")).default(""),
+  email: z.string().trim().email().or(z.literal("")).default(""),
 });
 
 export const ctaSchema = z.object({

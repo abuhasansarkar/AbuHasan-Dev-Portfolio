@@ -3,12 +3,26 @@ import { unstable_cache } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { prisma, safeQuery } from "@/lib/db";
 import { reviveDates } from "./serialize";
+import { projects } from "../../../prisma/seed-data/projects";
 import { TAGS } from "./tags";
 
 export type ProjectWithImages = Prisma.ProjectGetPayload<{ include: { images: true } }>;
 
 type ProjectListResult = { data: ProjectWithImages[]; error: boolean };
 type ProjectResult = { data: ProjectWithImages | null; error: boolean };
+
+// With a configured database, publication and removal stay under admin control.
+const bundledProjects: ProjectWithImages[] = projects.filter(p => p.published).map(p => ({
+  ...p,
+  id: p.slug,
+  projectUrl: null,
+  year: null,
+  createdAt: new Date("2026-12-18"),
+  updatedAt: new Date("2026-12-18"),
+  images: p.images.map((image, sortOrder) => ({
+    ...image, id: `${p.slug}-${sortOrder}`, projectId: p.slug, sortOrder, caption: image.caption ?? null,
+  })),
+}));
 
 /** Cached list of published projects. NOTE: dates are revived after the cache read (see ./serialize). */
 const cachedPublishedProjects = unstable_cache(
@@ -27,6 +41,7 @@ const cachedPublishedProjects = unstable_cache(
 );
 
 export async function getPublishedProjects(): Promise<ProjectListResult> {
+  if (!process.env.DATABASE_URL) return { data: bundledProjects, error: false };
   return reviveDates(await cachedPublishedProjects());
 }
 
@@ -47,6 +62,7 @@ const cachedProjectBySlug = (slug: string) =>
   );
 
 export async function getPublishedProjectBySlug(slug: string): Promise<ProjectResult> {
+  if (!process.env.DATABASE_URL) return { data: bundledProjects.find(p => p.slug === slug) ?? null, error: false };
   return reviveDates(await cachedProjectBySlug(slug)());
 }
 

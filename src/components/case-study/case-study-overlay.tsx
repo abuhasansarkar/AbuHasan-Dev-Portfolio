@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ExternalLink, X } from "lucide-react";
@@ -17,6 +17,10 @@ type Props = {
 };
 
 export function CaseStudyOverlay({ projects, index, onClose, onNavigate }: Props) {
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    scroller.current?.scrollTo({ top: 0 });
+  }, [index]);
   const project = index === null ? null : projects[index];
   const open = project !== null && project !== undefined;
 
@@ -44,6 +48,7 @@ export function CaseStudyOverlay({ projects, index, onClose, onNavigate }: Props
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: "3%", opacity: 0 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                ref={scroller}
                 data-lenis-prevent
                 className="fixed inset-0 z-[70] overflow-y-auto bg-background focus:outline-none grain"
               >

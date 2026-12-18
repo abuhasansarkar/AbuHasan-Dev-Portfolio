@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, Clock, Video, Mail, Globe2, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Clock, Video, Mail, Globe2 } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
 import { Section } from "@/components/layout/section";
 import type { SiteSettings } from "@/lib/settings/schema";
@@ -11,10 +11,11 @@ export function Contact({
   contact,
   social,
   profile,
+  formEnabled,
 }: {
   contact: SiteSettings["contact"];
   social: SiteSettings["social"];
-  availability?: string;
+  formEnabled: boolean;
   profile?: SiteSettings["profile"];
 }) {
   const calendlyUrl = "https://calendly.com/abuhasansarkar/appointments";
@@ -64,14 +65,11 @@ export function Contact({
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between pb-10 border-b border-border/60">
               <div>
                 <h2 id="contact-title" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
-                  Let&apos;s Build Something{" "}
-                  <span className="block font-serif italic font-normal text-accent sm:inline">
-                    Extraordinary
-                  </span>
+                  {contact.headline}
                 </h2>
               </div>
               <p className="max-w-md text-sm sm:text-base text-muted-foreground lg:text-right leading-relaxed">
-                We help businesses design, develop, and scale high-converting, reliable web solutions.
+                {contact.body}
               </p>
             </div>
 
@@ -84,7 +82,7 @@ export function Contact({
                   <div className="flex items-start gap-4 sm:gap-5">
                     <div className="relative size-28 sm:size-36 shrink-0 overflow-hidden rounded-2xl shadow-lg border border-border/80 bg-secondary">
                       <Image
-                        src="/abuhasan.jpg"
+                        src={profile?.avatar && profile.avatar !== "/demo/avatar.svg" ? profile.avatar : "/abuhasan.jpg"}
                         alt={name}
                         fill
                         sizes="(max-width: 640px) 112px, 144px"
@@ -119,22 +117,8 @@ export function Contact({
 
                     <div className="flex items-center gap-3 rounded-full border border-border/60 bg-secondary/50 px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground/85 transition-all duration-300 hover:border-accent/40 hover:bg-secondary hover:shadow-xs truncate">
                       <Mail className="size-4 text-muted-foreground shrink-0" aria-hidden />
-                      <span className="truncate">{email}</span>
+                      <a className="truncate underline-offset-4 hover:underline" href={`mailto:${email}`}>{email}</a>
                     </div>
-
-                    {/* WhatsApp Quick Chat */}
-                    <a
-                      href="https://wa.me/8801700000000?text=Hi%20Abu%20Hasan,%20I'd%20like%20to%20discuss%20a%20website%20project."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/wa flex items-center justify-between rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs sm:text-sm font-medium text-emerald-400 dark:text-emerald-300 transition-all duration-300 hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:shadow-[0_0_16px_hsl(150_80%_40%/0.15)]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <MessageCircle className="size-4 text-emerald-400" aria-hidden />
-                        <span>Quick Chat on WhatsApp</span>
-                      </span>
-                      <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/wa:translate-x-0.5 group-hover/wa:-translate-y-0.5" aria-hidden />
-                    </a>
 
                     {/* Timezone overlap info */}
                     <div className="flex items-center gap-2.5 rounded-xl border border-border/50 bg-secondary/30 px-3.5 py-2 text-[11px] sm:text-xs text-muted-foreground">
@@ -161,7 +145,16 @@ export function Contact({
 
               {/* Right Column: Inquiry Form */}
               <div className="col-span-12 lg:col-span-7">
-                <ContactForm contact={contact} />
+                {formEnabled ? <ContactForm contact={contact} /> : (
+                  <div className="flex h-full flex-col justify-center gap-5 rounded-2xl border border-border bg-secondary/40 p-6 sm:p-10">
+                    <h3 className="font-display text-2xl font-semibold">Email me about your project</h3>
+                    <p className="text-muted-foreground">Include your goals, timeline and a link to your current website or design if you have one.</p>
+                    <a href={`mailto:${email}?subject=Website%20project`} className="inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground">
+                      {contact.buttonLabel} <ArrowUpRight className="size-4" aria-hidden />
+                    </a>
+                    <p className="text-sm text-muted-foreground">{contact.responseTime}</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>

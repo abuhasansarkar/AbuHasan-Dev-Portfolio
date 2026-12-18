@@ -28,22 +28,26 @@ export function WorkGrid({ projects }: { projects: ProjectWithImages[] }) {
     return projects.filter((p) => p.category === selectedCategory);
   }, [projects, selectedCategory]);
 
-  // Deep link: #project=slug opens the overlay on load
   useEffect(() => {
-    const hash = window.location.hash.replace("#", "");
-    if (!hash.startsWith(HASH_KEY)) return;
-    const slug = decodeURIComponent(hash.slice(HASH_KEY.length));
-    const i = projects.findIndex((p) => p.slug === slug);
-    if (i >= 0) setActive(i);
+    const syncHash = () => {
+      const hash = window.location.hash.slice(1);
+      const slug = hash.startsWith(HASH_KEY) ? hash.slice(HASH_KEY.length) : "";
+      const index = projects.findIndex(project => project.slug === slug);
+      if (index >= 0) setSelectedCategory("All");
+      setActive(index < 0 ? null : index);
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
   }, [projects]);
 
   const open = useCallback(
     (i: number) => {
       setActive(i);
-      const slug = projects[i]?.slug;
+      const slug = filteredProjects[i]?.slug;
       if (slug) window.history.replaceState(null, "", `#${HASH_KEY}${encodeURIComponent(slug)}`);
     },
-    [projects],
+    [filteredProjects],
   );
 
   const close = useCallback(() => {
@@ -63,6 +67,7 @@ export function WorkGrid({ projects }: { projects: ProjectWithImages[] }) {
               <button
                 key={category}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => setSelectedCategory(category)}
                 className={cn(
                   "relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -98,9 +103,8 @@ export function WorkGrid({ projects }: { projects: ProjectWithImages[] }) {
         layout
         className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 lg:mt-16 lg:grid-cols-12 lg:gap-y-24"
       >
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence initial={false} mode="popLayout">
           {filteredProjects.map((project, i) => {
-            const originalIndex = projects.findIndex((p) => p.id === project.id);
             const isWide = i % 4 === 0 || i % 4 === 3;
             return (
               <motion.div
@@ -117,7 +121,7 @@ export function WorkGrid({ projects }: { projects: ProjectWithImages[] }) {
                   index={i}
                   wide={isWide}
                   className="lg:col-span-12"
-                  onOpen={() => open(originalIndex >= 0 ? originalIndex : i)}
+                  onOpen={() => open(i)}
                 />
               </motion.div>
             );
@@ -126,7 +130,7 @@ export function WorkGrid({ projects }: { projects: ProjectWithImages[] }) {
       </motion.div>
 
       {active !== null && (
-        <CaseStudyOverlay projects={projects} index={active} onClose={close} onNavigate={open} />
+        <CaseStudyOverlay projects={filteredProjects} index={active} onClose={close} onNavigate={open} />
       )}
     </>
   );

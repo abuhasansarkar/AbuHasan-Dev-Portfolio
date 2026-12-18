@@ -150,15 +150,15 @@ export function Hero({ hero, availability }: HeroProps) {
             <div data-hero="cta" className="mt-10 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-muted-foreground pt-4 border-t border-border/40">
               <span className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-accent" />
-                <span>100% Client Satisfaction</span>
+                <span>Mobile-first design</span>
               </span>
               <span className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-accent" />
-                <span>50+ High-Performance Websites</span>
+                <span>Performance optimization</span>
               </span>
               <span className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-accent" />
-                <span>WordPress & Full-Stack Pro</span>
+                <span>WordPress & Next.js</span>
               </span>
             </div>
           </div>

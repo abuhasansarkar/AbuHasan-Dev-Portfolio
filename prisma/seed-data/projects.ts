@@ -195,11 +195,29 @@ const briefs: Brief[] = [
   ...originalBriefs.filter(brief => !studies.some(study => study.slug === brief.slug)),
 ];
 
-const creatiqoCovers = new Set(["skill-foundry", "youtube-security", "bluebird-grove", "l36", "better-career"]);
+const coverNames: Record<string, string> = {
+  "oxford-leadership": "business-coaching",
+  augment: "business-masterclass",
+  "caneel-joyce": "career-coaching",
+  "ignite-your-potential": "career-training",
+  "course-navigator": "course-sales",
+  "aura-dentists": "dental-care",
+  "jones-nouvellet": "equestrian-estates",
+  "karolyn-live": "family-communication",
+  eajf: "football-content",
+  "print-partner": "landscape-photography",
+  "service-surfer": "local-seo",
+  "course-incubator": "marketing-strategy",
+  "pro-du-bien-etre": "practice-growth",
+  "executive-property-services": "property-cleaning",
+  "the-viral-agent": "social-media",
+  "telecom-sales-academy": "telecom-sales",
+  "seven-figure-agencies": "upwork-training",
+};
 
 export const projects = briefs.map(({ images = [], technologies = [], services = ["Web design"], ...brief }, sortOrder) => ({
   ...brief, technologies, services, sortOrder,
-  coverImage: creatiqoCovers.has(brief.slug) ? `/creatiqo/${brief.slug}.png` : images[0]?.url ?? `/projects/${brief.slug}.png`,
+  coverImage: images.length ? `/creatiqo/${coverNames[brief.slug] ?? brief.slug}.png` : `/projects/${brief.slug}.png`,
   images,
   keyImprovements: [] as string[],
   featured: sortOrder < 3,

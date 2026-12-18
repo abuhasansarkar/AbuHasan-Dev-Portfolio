@@ -32,7 +32,8 @@ export function publicCatalog(rows: ProjectWithImages[], hidden: string[]) {
     const customImages = row.images.filter(image => !image.url.startsWith("/demo/"));
     return {
       ...row,
-      coverImage: !row.coverImage || row.coverImage === missingCover || row.coverImage.startsWith("/demo/")
+      coverImage: !row.coverImage || row.coverImage === missingCover || row.coverImage.startsWith("/demo/") ||
+        row.coverImage === fallback.images[0]?.url
         ? fallback.coverImage : row.coverImage,
       images: customImages.length || fallback.images.length ? [
         ...customImages,

@@ -81,6 +81,8 @@ test("admin sessions validate only with the signing secret", async () => {
 test("case studies include all 44 distinct screenshots in reading order", () => {
   const galleries = projects.filter(p => p.images.length);
   assert.equal(galleries.length, 22);
+  assert.equal(new Set(galleries.map(p => p.coverImage)).size, 22);
+  assert.ok(galleries.every(p => p.coverImage.startsWith("/creatiqo/")));
   const urls = new Set<string>();
   for (const project of galleries) {
     assert.equal(project.images.length, 2);

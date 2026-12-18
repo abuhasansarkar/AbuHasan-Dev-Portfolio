@@ -3,6 +3,22 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { randomBytes } from "node:crypto";
 import { projects } from "../prisma/seed-data/projects";
+import { bundledProjects, publicCatalog } from "../src/lib/data/project-catalog";
+
+test("legacy production rows keep custom uploads and expose all bundled galleries", () => {
+  const legacy = bundledProjects.filter(p => ["trenchless-today", "lmk-technologies", "nautisoftwash", "hinkley-aesthetics"].includes(p.slug))
+    .map(p => ({
+      ...p, slug: p.slug === "nautisoftwash" ? "nautisoft-wash" : p.slug,
+      coverImage: p.slug === "trenchless-today" ? "/custom.jpg" : "/demo/cover.svg",
+    }));
+  const catalog = publicCatalog(legacy, []);
+  assert.equal(catalog.length, 31);
+  assert.equal(catalog.flatMap(p => p.images).length, 44);
+  assert.equal(catalog.find(p => p.slug === "trenchless-today")?.coverImage, "/custom.jpg");
+  assert.equal(catalog.find(p => p.slug === "nautisoft-wash")?.coverImage, "/projects/nautisoftwash.png");
+  assert.ok(!publicCatalog([], ["better-career"]).some(p => p.slug === "better-career"));
+  assert.equal(publicCatalog(bundledProjects, []).flatMap(p => p.images).length, 44);
+});
 import { services } from "../prisma/seed-data/services";
 import { siteSettings } from "../prisma/seed-data/settings";
 import { projectSchema, serviceSchema, imagePath } from "../src/lib/validation/admin";

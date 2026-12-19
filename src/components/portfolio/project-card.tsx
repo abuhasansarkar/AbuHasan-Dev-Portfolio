@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import { IKImage } from "@/components/common/ik-image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { ProjectWithImages } from "@/lib/data/projects";
 import { cn } from "@/lib/utils";
+import { isCollageCover } from "@/lib/portfolio-images";
 import { Badge } from "@/components/ui/badge";
 import { Parallax } from "@/components/animations/parallax";
 import { BrowserFrame } from "./browser-frame";
@@ -21,7 +22,7 @@ type ProjectCardProps = {
 export function ProjectCard({ project, index, wide, onOpen, className }: ProjectCardProps) {
   const ref = useRef<HTMLElement>(null);
   const [imgError, setImgError] = useState(false);
-  const isScreenshot = project.coverImage.startsWith("/case-studies/") || project.coverImage.startsWith("/creatiqo/");
+  const isScreenshot = isCollageCover(project.coverImage);
   const detailHref = `/work/${project.slug}`;
 
   /** JS overlay handles the click (instant case study); href keeps SEO + no-JS working. */
@@ -69,7 +70,7 @@ export function ProjectCard({ project, index, wide, onOpen, className }: Project
               {imgError ? (
                 <div className="flex size-full items-center justify-center text-xs text-muted-foreground">Preview unavailable</div>
               ) : isScreenshot ? (
-                <Image
+                <IKImage
                   src={project.coverImage}
                   alt={`${project.client} website preview`}
                   fill
@@ -79,7 +80,7 @@ export function ProjectCard({ project, index, wide, onOpen, className }: Project
                 />
               ) : (
                 <Parallax className="absolute inset-x-0 top-[-7%] h-[114%] w-full" strength={16} as="div">
-                <Image
+                <IKImage
                   src={project.coverImage}
                   alt={`${project.title} project cover`}
                   fill
@@ -103,7 +104,6 @@ export function ProjectCard({ project, index, wide, onOpen, className }: Project
           <span className="font-mono text-xs font-semibold text-accent tabular-nums">{String(index + 1).padStart(2, "0")}</span>
           <span aria-hidden className="text-border">·</span>
           <span className="rounded-full bg-secondary/70 px-2.5 py-0.5 text-foreground/80">{project.industry}</span>
-          {project.services.includes("Design study") && <span>Design study</span>}
           {project.year && (
             <>
               <span aria-hidden className="text-border">·</span>

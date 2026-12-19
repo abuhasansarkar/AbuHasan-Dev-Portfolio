@@ -127,7 +127,7 @@ export function CaseStudyOverlay({ projects, index, onClose, onNavigate }: Props
                         key={label}
                         type="button"
                         onClick={() => onNavigate(i)}
-                        className={`group flex items-center gap-4 rounded-2xl border border-border p-6 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${align === "right" ? "sm:flex-row-reverse sm:text-right" : ""}`}
+                        className={`group flex min-w-0 items-center gap-4 rounded-2xl border border-border p-6 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${align === "right" ? "sm:flex-row-reverse sm:text-right" : ""}`}
                       >
                         <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors group-hover:border-accent group-hover:text-accent">
                           <Icon className="size-4" aria-hidden />

@@ -23,7 +23,7 @@ const cachedPublishedProjects = unstable_cache(
     ]);
     return publicCatalog(published, drafts.map(row => row.slug));
   }, []),
-  ["projects-public-catalog-v1"],
+  ["projects-public-catalog-v2"],
   { tags: [TAGS.projects], revalidate: 3600 },
 );
 

@@ -5,10 +5,13 @@
  * without pulling server-only env validation into the bundle. Only NEXT_PUBLIC_* values
  * may live here.
  */
-const vercelUrl = process.env.NEXT_PUBLIC_VERCEL_URL || process.env.VERCEL_URL;
+const vercelUrl = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+  process.env.NEXT_PUBLIC_VERCEL_URL || process.env.VERCEL_URL;
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
+// A localhost value copied into Vercel, or a "[SENSITIVE]" placeholder from `vercel env pull`, is not usable.
+const usable = /^https?:\/\//.test(configuredUrl) && !(vercelUrl && /localhost|127\.0\.0\.1/.test(configuredUrl));
 const rawSiteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")
+  usable ? configuredUrl : vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"
 ).replace(/\/$/, "");
 
 /**

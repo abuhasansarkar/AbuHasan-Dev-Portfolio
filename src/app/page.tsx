@@ -66,8 +66,8 @@ export default async function HomePage() {
         <Process />
         <Why />
         {testimonials.data.length > 0 && <Testimonials testimonials={testimonials.data} error={testimonials.error} />}
-        {showBlog && <Blog posts={posts.data} categories={categories.data} error={posts.error || categories.error} />}
-        <Faq />
+        {showBlog && <Blog number={testimonials.data.length > 0 ? "09" : "08"} posts={posts.data} categories={categories.data} error={posts.error || categories.error} />}
+        <Faq number={String(8 + Number(testimonials.data.length > 0) + Number(showBlog)).padStart(2, "0")} />
         <CtaBanner cta={settings.cta} />
         <Contact formEnabled={formEnabled} contact={settings.contact} social={settings.social} profile={settings.profile} />
       </main>

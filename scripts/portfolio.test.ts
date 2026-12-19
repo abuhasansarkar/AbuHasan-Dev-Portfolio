@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { randomBytes } from "node:crypto";
 import { projects } from "../prisma/seed-data/projects";
 import { bundledProjects, publicCatalog } from "../src/lib/data/project-catalog";
+import { isCollageCover, portfolioImage } from "../src/lib/portfolio-images";
 
 test("legacy production rows keep custom uploads and expose all bundled galleries", () => {
   const legacy = bundledProjects.filter(p => ["trenchless-today", "lmk-technologies", "nautisoftwash", "hinkley-aesthetics"].includes(p.slug))
@@ -18,6 +19,11 @@ test("legacy production rows keep custom uploads and expose all bundled gallerie
   assert.equal(catalog.find(p => p.slug === "nautisoft-wash")?.coverImage, "/projects/nautisoftwash.png");
   assert.ok(!publicCatalog([], ["better-career"]).some(p => p.slug === "better-career"));
   assert.equal(publicCatalog(bundledProjects, []).flatMap(p => p.images).length, 44);
+  // Rows seeded with the old local gallery paths switch to the uploads instead of showing each picture twice.
+  const seeded = bundledProjects.map(p => ({ ...p, images: p.images.map((image, i) => ({ ...image, url: `/case-studies/${p.slug}/${i}.webp` })) }));
+  const migrated = publicCatalog(seeded, []).flatMap(p => p.images);
+  assert.equal(migrated.length, 44);
+  assert.ok(migrated.every(image => image.url.startsWith("https://ik.imagekit.io/")));
 });
 import { services } from "../prisma/seed-data/services";
 import { siteSettings } from "../prisma/seed-data/settings";
@@ -82,13 +88,14 @@ test("case studies include all 44 distinct screenshots in reading order", () => 
   const galleries = projects.filter(p => p.images.length);
   assert.equal(galleries.length, 22);
   assert.equal(new Set(galleries.map(p => p.coverImage)).size, 22);
-  assert.ok(galleries.every(p => p.coverImage.startsWith("/creatiqo/")));
+  assert.ok(galleries.every(p => isCollageCover(p.coverImage)));
   const urls = new Set<string>();
   for (const project of galleries) {
     assert.equal(project.images.length, 2);
-    project.images.forEach((image, index) => {
-      assert.ok(image.url.startsWith(`/case-studies/${project.slug}/${index ? "details" : "intro"}.`));
-      assert.ok(existsSync("public" + image.url));
+    project.images.forEach(image => {
+      const file = image.url.split("/").pop() ?? "";
+      assert.equal(image.url, portfolioImage(file));
+      assert.ok(existsSync("portfolio-image/" + file), file);
       assert.ok(image.caption && image.alt.includes(project.client));
       urls.add(image.url);
     });

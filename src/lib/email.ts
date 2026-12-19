@@ -1,6 +1,7 @@
 import "server-only";
 
 import nodemailer, { type Transporter } from "nodemailer";
+import { publicEnv } from "@/lib/public-env";
 
 /**
  * Gmail SMTP email client configuration with Nodemailer.
@@ -86,10 +87,7 @@ interface ContactFormData {
 }
 
 function getSiteUrl(): string {
-  return (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")
-  ).replace(/\/$/, "");
+  return publicEnv.siteUrl;
 }
 
 /**

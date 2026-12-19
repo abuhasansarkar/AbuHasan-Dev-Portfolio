@@ -1,3 +1,5 @@
+import { portfolioImage } from "../../src/lib/portfolio-images";
+
 export const studies = [
   {
     slug: "better-career",
@@ -13,16 +15,16 @@ export const studies = [
     solution: "The opening video and member stories introduce the community. A shared benefits list sits above two pricing cards, followed by profiles of Mattie and Yuji.",
     results: "The closing section brings the weekly schedule back beside both purchase options so applicants can check their commitment before choosing.",
     services: [
-      "Landing page design"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/better-career/intro.webp",
+        url: portfolioImage("hk0IWbwBxsujBvzpImN1kYL0n4k.webp"),
         alt: "Better Career — Presenter video, member interviews and community photos",
         caption: "Presenter video, member interviews and community photos"
       },
       {
-        url: "/case-studies/better-career/details.webp",
+        url: portfolioImage("SLPs73CIYcr14vdvK2k46L7GOzI.webp"),
         alt: "Better Career — Monthly and upfront prices, coach profiles and questions about fit",
         caption: "Monthly and upfront prices, coach profiles and questions about fit"
       }
@@ -42,16 +44,16 @@ export const studies = [
     solution: "The opening search groups location, availability and equestrian filters. A two-column gallery places prices and acreage over the lower edge of each photograph.",
     results: "The gallery keeps the views of each farm open while showing the currency for each listing and contact options for both countries.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/jones-nouvellet/intro.webp",
+        url: portfolioImage("aQjtkKYBGIco5wnEPh9aWFjbnWs.webp"),
         alt: "Jones-Nouvellet — Estate panorama with regional navigation and stable filters",
         caption: "Estate panorama with regional navigation and stable filters"
       },
       {
-        url: "/case-studies/jones-nouvellet/details.webp",
+        url: portfolioImage("yFhULZFaPccI1npDfxOmQKLAU.webp"),
         alt: "Jones-Nouvellet — Paired property photographs with availability labels and local prices",
         caption: "Paired property photographs with availability labels and local prices"
       }
@@ -71,16 +73,16 @@ export const studies = [
     solution: "An editor-style panel pairs a Hello World example with its output. Workload cards and a Discord preview introduce the rhythm of study.",
     results: "The plan checklist connects support options with a gallery of projects, giving learners examples of what they could build during membership.",
     services: [
-      "Landing page design"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/skill-foundry/intro.webp",
+        url: portfolioImage("QVoGza1AYDuWjeudMPssnY9v8.webp"),
         alt: "Skill Foundry — Instructor video, sample code and its printed output",
         caption: "Instructor video, sample code and its printed output"
       },
       {
-        url: "/case-studies/skill-foundry/details.webp",
+        url: portfolioImage("kyMQRFop6Dkwh55sKjRxeiVdMI.webp"),
         alt: "Skill Foundry — Membership benefits, code review options and project carousel",
         caption: "Membership benefits, code review options and project carousel"
       }
@@ -100,16 +102,16 @@ export const studies = [
     solution: "A photograph of the treatment room sits beside the call button. Six illustrated cards separate general, cosmetic and emergency care from other services.",
     results: "Visitors can call from the opening screen or review the team and common questions before leaving their details.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/aura-dentists/intro.webp",
+        url: portfolioImage("UQpuj6mpD95KV4tLvAJSqtYFw30.webp"),
         alt: "Aura Dentists — Green family offer panel beside the dental treatment room",
         caption: "Green family offer panel beside the dental treatment room"
       },
       {
-        url: "/case-studies/aura-dentists/details.webp",
+        url: portfolioImage("8MUqfbMKvUUKc23rAzU7LTRlivc.webp"),
         alt: "Aura Dentists — Dentist portraits, patient questions and callback form",
         caption: "Dentist portraits, patient questions and callback form"
       }
@@ -129,16 +131,16 @@ export const studies = [
     solution: "The introduction pairs a film with a choice between enrolment and participant stories. Consultant profiles lead into an expandable outline that starts with personal history.",
     results: "Readers can trace the progression from reflection through goals and implementation before reviewing the price and delivery format.",
     services: [
-      "Landing page design"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/oxford-leadership/intro.webp",
+        url: portfolioImage("KfX3ttT9W4xsWv4xFDncBSNTV10.webp"),
         alt: "Oxford Leadership — Green introduction with film, workplace portraits and enrolment link",
         caption: "Green introduction with film, workplace portraits and enrolment link"
       },
       {
-        url: "/case-studies/oxford-leadership/details.webp",
+        url: portfolioImage("xdlOEhLrmkOaPCbotrGvbLpxh1Y.webp"),
         alt: "Oxford Leadership — Leadership Compass with the first exercise open above the pricing banner",
         caption: "Leadership Compass with the first exercise open above the pricing banner"
       }
@@ -158,16 +160,16 @@ export const studies = [
     solution: "Teal video panels frame examples of integrations, dashboards and reports. A later timeline shows how assessment, planning and implementation relate to ongoing support.",
     results: "An individual can inspect the lesson player before enrolling, while a team lead has a separate invitation to discuss training needs.",
     services: [
-      "Landing page design"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/bluebird-grove/intro.webp",
+        url: portfolioImage("xsQeb4wh2XmsRRqElceQydyd9sI.webp"),
         alt: "Bluebird Grove — Instructor introduction and examples of NetSuite dashboards and reports",
         caption: "Instructor introduction and examples of NetSuite dashboards and reports"
       },
       {
-        url: "/case-studies/bluebird-grove/details.webp",
+        url: portfolioImage("va8PjcMxCUeuxGWbvnaLkTko.webp"),
         alt: "Bluebird Grove — Consultation panel, implementation timeline and lesson player on two devices",
         caption: "Consultation panel, implementation timeline and lesson player on two devices"
       }
@@ -187,16 +189,16 @@ export const studies = [
     solution: "A subtitled video leads into weekly meetings, a companion book and community support. Steven Pearce’s profile introduces three four-week phases called Departure, Initiation and Return.",
     results: "The timeline and confidentiality note give clinicians specific topics to consider before scheduling an introductory conversation.",
     services: [
-      "Landing page design"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/l36/intro.webp",
+        url: portfolioImage("vKxyRa5MyHpY4FDHlcw7z4NB7Hc.webp"),
         alt: "L36 Media — Subtitled physician interview and angled editorial photographs",
         caption: "Subtitled physician interview and angled editorial photographs"
       },
       {
-        url: "/case-studies/l36/details.webp",
+        url: portfolioImage("bcAmqH2yzdxOCa8uis2S11f6vsU.webp"),
         alt: "L36 Media — Facilitator portrait, three workshop phases and confidentiality note",
         caption: "Facilitator portrait, three workshop phases and confidentiality note"
       }
@@ -216,16 +218,16 @@ export const studies = [
     solution: "A branching diagram explains the offer against a cobalt background. Example analytics panels lead into a report, a walkthrough and a checklist.",
     results: "The four-field request form follows a concrete list of materials that owners can use to evaluate the offer.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/service-surfer/intro.webp",
+        url: portfolioImage("uxlAUq1L9ViTog9V1ZDMeJhuXs8.webp"),
         alt: "ServiceSurfer — Blue strategy diagram and examples of search activity reports",
         caption: "Blue strategy diagram and examples of search activity reports"
       },
       {
-        url: "/case-studies/service-surfer/details.webp",
+        url: portfolioImage("lR3SRJI8WsrsclcbVMZHbxqrPw.webp"),
         alt: "ServiceSurfer — Review deliverables followed by the enquiry form and FAQs",
         caption: "Review deliverables followed by the enquiry form and FAQs"
       }
@@ -245,16 +247,16 @@ export const studies = [
     solution: "Layered landscapes frame the opening offer. A gallery checklist and an art market lesson lead into Andrew’s background and examples of printed work.",
     results: "Visitors can explore the course or request a portfolio review if they want feedback on their existing collection first.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/print-partner/intro.webp",
+        url: portfolioImage("Ou6hvOzBYguRmQ8h39pG2wgfpQo.webp"),
         alt: "Print Partner — Stacked landscape prints and a portfolio review invitation",
         caption: "Stacked landscape prints and a portfolio review invitation"
       },
       {
-        url: "/case-studies/print-partner/details.webp",
+        url: portfolioImage("5hV04xSmlodRREpHKFZXRcqU.webp"),
         alt: "Print Partner — Art market lesson, photographer biography and closing review offer",
         caption: "Art market lesson, photographer biography and closing review offer"
       }
@@ -274,16 +276,16 @@ export const studies = [
     solution: "A deep green opening pairs a video with enrolment and preview options. Worksheet imagery and a phone showing work history lead into a six-part outline.",
     results: "The membership section brings monthly terms and trial information back alongside a view of the learning environment.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/seven-figure-agencies/intro.webp",
+        url: portfolioImage("scZuLDVIeU4dphOo6NOX5JTM.webp"),
         alt: "Seven Figure Agencies — Opening video, sample worksheets and mobile work history",
         caption: "Opening video, sample worksheets and mobile work history"
       },
       {
-        url: "/case-studies/seven-figure-agencies/details.webp",
+        url: portfolioImage("InFzrrR8OKquX5tpbFnZmV5B0.webp"),
         alt: "Seven Figure Agencies — Six curriculum sections, trial information and membership preview",
         caption: "Six curriculum sections, trial information and membership preview"
       }
@@ -303,16 +305,16 @@ export const studies = [
     solution: "A presenter video introduces the course in a black and red layout. A second video follows the benefits breakdown, with terms and common questions further down.",
     results: "A team can review the scope, technical expectations and access terms together before deciding whether to enrol.",
     services: [
-      "Landing page design"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/youtube-security/intro.webp",
+        url: portfolioImage("DvaVmblOHuiUEgq6VoyOgIHA61Q.webp"),
         alt: "YouTube Security for Creators — Presenter video and separate groups for lessons and annual extras",
         caption: "Presenter video and separate groups for lessons and annual extras"
       },
       {
-        url: "/case-studies/youtube-security/details.webp",
+        url: portfolioImage("RZC3I78NKpx3NRLc1QoGruR2sdw.webp"),
         alt: "YouTube Security for Creators — Guarantee language and questions on team access and course pace",
         caption: "Guarantee language and questions on team access and course pace"
       }
@@ -332,16 +334,16 @@ export const studies = [
     solution: "A dark green video introduction gives way to a cream section about career uncertainty. The first of three steps asks readers to identify their values and strengths.",
     results: "The lesson timings and onboarding section give visitors a way to judge the commitment alongside the personal goals of the programme.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/ignite-your-potential/intro.avif",
+        url: portfolioImage("EPLdL52Thp6C2V6PRLOiabMNw.avif"),
         alt: "Ignite Your Potential — Video introduction and the first career discovery exercise",
         caption: "Video introduction and the first career discovery exercise"
       },
       {
-        url: "/case-studies/ignite-your-potential/details.webp",
+        url: portfolioImage("FaSZ2UWKRBhVeuJWeADqmau0NWQ.webp"),
         alt: "Ignite Your Potential — Timed course outline, questions and closing coach portrait",
         caption: "Timed course outline, questions and closing coach portrait"
       }
@@ -361,16 +363,16 @@ export const studies = [
     solution: "A mobile course preview and instructor portraits lead to an appointment panel. Four numbered cards trace training, general law, specific regulations and licensing.",
     results: "Candidates can identify the stage they want to ask about before using the repeated appointment invitation.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/eajf/intro.webp",
+        url: portfolioImage("bXoGsjTblmNOVxBtGIAnLtO9HQ.webp"),
         alt: "EAJF — Stadium banner, phone preview and alumni profiles",
         caption: "Stadium banner, phone preview and alumni profiles"
       },
       {
-        url: "/case-studies/eajf/details.webp",
+        url: portfolioImage("Z5PRo3vMoc4P5arTmAZvKthLaA.webp"),
         alt: "EAJF — Instructor grid, sample appointment calendar and licensing milestones",
         caption: "Instructor grid, sample appointment calendar and licensing milestones"
       }
@@ -390,16 +392,16 @@ export const studies = [
     solution: "Orange shapes frame family photographs against pale blue panels. Paired cards use ticks and crosses before the introduction to Karolyn.",
     results: "The course outline lists lesson formats, durations and files so parents can see what participating would involve at home.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/karolyn-live/intro.webp",
+        url: portfolioImage("VQAdslUdlUWNwMH77x8irVPPk.webp"),
         alt: "Karolyn.Live — Parent and teen portraits with side-by-side comparison cards",
         caption: "Parent and teen portraits with side-by-side comparison cards"
       },
       {
-        url: "/case-studies/karolyn-live/details.webp",
+        url: portfolioImage("PdB1Pon3rPIeiNIEi69K6XQluWI.webp"),
         alt: "Karolyn.Live — Video review panels, expandable lesson details and laptop preview",
         caption: "Video review panels, expandable lesson details and laptop preview"
       }
@@ -419,16 +421,16 @@ export const studies = [
     solution: "Fine gold lines divide a dark introduction from a six-sector grid. A row of accreditation tiles precedes a map of Australia.",
     results: "The quote invitation follows the coverage map, placing the enquiry at the point where a manager has reviewed both criteria.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/executive-property-services/intro.webp",
+        url: portfolioImage("fKJk3kwietv7b6BiuXKfC4LxNQ.webp"),
         alt: "Executive Property Services — Black and gold introduction and sector grid",
         caption: "Black and gold introduction and sector grid"
       },
       {
-        url: "/case-studies/executive-property-services/details.webp",
+        url: portfolioImage("bs1zMeqGT8U1WKTW4pXx1K8qWo.webp"),
         alt: "Executive Property Services — Accreditation tiles, Australian coverage map and quote banner",
         caption: "Accreditation tiles, Australian coverage map and quote banner"
       }
@@ -448,16 +450,16 @@ export const studies = [
     solution: "A vertical video sits near a platform comparison. Eight expandable modules break out individual lessons and their running times.",
     results: "Readers can compare the sample content with the teaching schedule before reviewing the bonuses and payment choices.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/the-viral-agent/intro.webp",
+        url: portfolioImage("D3sprnE3uiaMZMykpi15PLW6Rw.webp"),
         alt: "The Viral Agent — Vertical video example, platform icons and comparison chart",
         caption: "Vertical video example, platform icons and comparison chart"
       },
       {
-        url: "/case-studies/the-viral-agent/details.webp",
+        url: portfolioImage("EsHGeElhmAwE4wRLhGeElXlEV0.webp"),
         alt: "The Viral Agent — Eight modules, device previews and pricing options",
         caption: "Eight modules, device previews and pricing options"
       }
@@ -477,16 +479,16 @@ export const studies = [
     solution: "Orange accents distinguish the strategy call from the work gallery. A split section contrasts direct purchases with booked consultations.",
     results: "The project examples lead into three stages of working together, from the first conversation to a partnership.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/course-navigator/intro.webp",
+        url: portfolioImage("h27p1GLcfPnwRq9djJoYTps8dtw.webp"),
         alt: "Course Navigator — Presenter strip, service grid and two sales approaches",
         caption: "Presenter strip, service grid and two sales approaches"
       },
       {
-        url: "/case-studies/course-navigator/details.webp",
+        url: portfolioImage("2OWRwfOTpKzSllJUmswyo6RGxs.webp"),
         alt: "Course Navigator — Project mosaic, partnership steps and resource links",
         caption: "Project mosaic, partnership steps and resource links"
       }
@@ -506,16 +508,16 @@ export const studies = [
     solution: "An angular portrait frames the discovery call. A checklist, short videos and a map illustrate client acquisition before the workshop overview.",
     results: "The twelve-week outline and coach cards put a timetable and faces to the support described earlier.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/pro-du-bien-etre/intro.webp",
+        url: portfolioImage("C44spo593aVnGKbirlcqkwQ.webp"),
         alt: "Pro du bien-être — Green portrait panel, acquisition checklist and local map",
         caption: "Green portrait panel, acquisition checklist and local map"
       },
       {
-        url: "/case-studies/pro-du-bien-etre/details.webp",
+        url: portfolioImage("ATEKBQyPiOGYDRYixLzVkIy2A.webp"),
         alt: "Pro du bien-être — Digital tools, peer workshops and twelve-week programme outline",
         caption: "Digital tools, peer workshops and twelve-week programme outline"
       }
@@ -535,16 +537,16 @@ export const studies = [
     solution: "Indigo icons distinguish industry knowledge, interview preparation and sales techniques. A three-month calendar gives the chapters a shared time scale.",
     results: "The calendar gives readers a view of the commitment, while a separate guide offers a shorter introduction to the field.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/telecom-sales-academy/intro.webp",
+        url: portfolioImage("YCZ9EiILDHdVRXvSVvyacmAslQ.webp"),
         alt: "Telecom Sales Academy — Headset photo collage and three skill groups",
         caption: "Headset photo collage and three skill groups"
       },
       {
-        url: "/case-studies/telecom-sales-academy/details.webp",
+        url: portfolioImage("uUdIQp4yWOgG02E7BCwNlujzN6M.webp"),
         alt: "Telecom Sales Academy — Three-month calendar, testimonial panel and printed guide",
         caption: "Three-month calendar, testimonial panel and printed guide"
       }
@@ -564,16 +566,16 @@ export const studies = [
     solution: "Navy type and landscape photography set up the method cards. Further down, a short name and email form sits beside a video panel.",
     results: "Visitors can review the course outline and common questions independently of the introductory form.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/caneel-joyce/intro.webp",
+        url: portfolioImage("jW0TmaZkqZOM4AoGwKuKyOBY.webp"),
         alt: "Dr. Caneel Joyce — Method cards, landscape imagery and trial invitation",
         caption: "Method cards, landscape imagery and trial invitation"
       },
       {
-        url: "/case-studies/caneel-joyce/details.webp",
+        url: portfolioImage("YXHm1z4I9omJyYzuiZaRTMrFk.webp"),
         alt: "Dr. Caneel Joyce — Video signup, expandable course content and questions",
         caption: "Video signup, expandable course content and questions"
       }
@@ -593,16 +595,16 @@ export const studies = [
     solution: "An acid green accent ties the opening portrait strip to a light instructor directory. Laptop and phone previews show the class interface.",
     results: "The closing questions and coordinator contact give visitors a place to resolve practical concerns after exploring the faculty.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/augment/intro.webp",
+        url: portfolioImage("LUCSzM1OhK6tHWeHEdGEiBtB4.webp"),
         alt: "Augment.org — Founder portraits, classroom introduction and instructor directory",
         caption: "Founder portraits, classroom introduction and instructor directory"
       },
       {
-        url: "/case-studies/augment/details.webp",
+        url: portfolioImage("RE9Dmt0fYWzeTEmGtWbaNEXyOTs.webp"),
         alt: "Augment.org — Desktop and phone previews with programme questions and contact details",
         caption: "Desktop and phone previews with programme questions and contact details"
       }
@@ -622,16 +624,16 @@ export const studies = [
     solution: "Four colour-coded cards separate ads, sales funnels, design and email. A video introduces Alisa next to the invitation to talk.",
     results: "Visitors can choose a topic for the consultation or explore articles and the newsletter while researching their options.",
     services: [
-      "Design study"
+      "Website development"
     ],
     images: [
       {
-        url: "/case-studies/course-incubator/intro.webp",
+        url: portfolioImage("H1gO0OCYPyqekXh3zSzNvr4jwE.webp"),
         alt: "Course Incubator — Purple opening with portraits and four service cards",
         caption: "Purple opening with portraits and four service cards"
       },
       {
-        url: "/case-studies/course-incubator/details.webp",
+        url: portfolioImage("duO9hjBATkv8GMHQ7ID5APbrQtA.webp"),
         alt: "Course Incubator — Consultation video, article cards and newsletter signup",
         caption: "Consultation video, article cards and newsletter signup"
       }

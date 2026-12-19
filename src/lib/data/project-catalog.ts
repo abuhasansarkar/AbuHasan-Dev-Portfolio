@@ -1,4 +1,5 @@
 import { projects } from "../../../prisma/seed-data/projects";
+import { isBundledImage } from "@/lib/portfolio-images";
 import type { ProjectWithImages } from "./projects";
 
 export const bundledProjects: ProjectWithImages[] = projects.filter(p => p.published).map(p => ({
@@ -29,10 +30,10 @@ export function publicCatalog(rows: ProjectWithImages[], hidden: string[]) {
     reserved.add(key);
     const fallback = defaults.get(key);
     if (!fallback) return row;
-    const customImages = row.images.filter(image => !image.url.startsWith("/demo/"));
+    const customImages = row.images.filter(image => !isBundledImage(image.url));
     return {
       ...row,
-      coverImage: !row.coverImage || row.coverImage === missingCover || row.coverImage.startsWith("/demo/") ||
+      coverImage: !row.coverImage || row.coverImage === missingCover || isBundledImage(row.coverImage) ||
         row.coverImage === fallback.images[0]?.url
         ? fallback.coverImage : row.coverImage,
       images: customImages.length || fallback.images.length ? [

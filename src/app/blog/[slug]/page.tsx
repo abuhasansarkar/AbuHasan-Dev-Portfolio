@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { IKImage } from "@/components/common/ik-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
@@ -155,7 +155,7 @@ export default async function BlogPostPage({ params }: Props) {
 
             {post.coverImage && (
               <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-2xl border border-border bg-secondary">
-                <Image src={post.coverImage} alt="" fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" priority />
+                <IKImage src={post.coverImage} alt="" fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" priority />
               </div>
             )}
 

@@ -7,7 +7,7 @@ The local production build used https://abuhasan.site as the test origin and bun
 ## Changes
 
 - Project filters now govern the previous and next controls. Detail navigation resets scroll. Malformed hash fragments no longer throw. Cards render without an initial hidden state.
-- The 22 illustrated studies use 44 screenshots and 22 credited Creatiqo covers. The other nine projects use typographic covers.
+- The 22 illustrated studies use 44 ImageKit screenshots and 22 website covers, and list the role as website development. The other nine projects use typographic covers.
 - The homepage uses the configured SEO and contact copy. It hides empty blog and testimonial sections. Bundled services and projects are available without a database. When storage is unavailable at render time, the contact section offers email.
 - The public site no longer displays the placeholder WhatsApp number, generic social homepages or a verification badge on demo testimonials.
 - The seed skips missing or default admin credentials. Login rejects the known sample password. Upload checks cover file signatures, storage configuration and error disclosure. Contact and settings links have stricter validation.

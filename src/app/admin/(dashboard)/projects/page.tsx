@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { IKImage } from "@/components/common/ik-image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
@@ -51,7 +51,7 @@ export default async function ProjectsPage() {
                 <Td>
                   <div className="flex items-center gap-3">
                     <span className="relative h-10 w-16 shrink-0 overflow-hidden rounded-md border border-border bg-secondary">
-                      <Image src={p.coverImage} alt="" fill sizes="64px" className="object-cover object-top" />
+                      <IKImage src={p.coverImage} alt="" fill sizes="64px" className="object-cover object-top" />
                     </span>
                     <div>
                       <Link href={`/admin/projects/${p.id}`} className="font-medium hover:underline">

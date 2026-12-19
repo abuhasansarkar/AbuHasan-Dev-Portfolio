@@ -4,13 +4,13 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqItems } from "@/lib/content/faq";
 
-export function Faq() {
+export function Faq({ number }: { number: string }) {
   return (
     <Section id="faq" aria-labelledby="faq-title" className="border-t border-border/70">
       <div className="container-x">
         <div className="grid grid-cols-12 gap-x-6 gap-y-12">
           <div className="col-span-12 lg:col-span-4">
-            <SectionHeading id="faq-title" number="10" eyebrow="FAQ" title="Questions clients ask before we start." highlight={["before"]} titleClassName="lg:text-5xl" description="Something not covered? Ask in the contact form below." />
+            <SectionHeading id="faq-title" number={number} eyebrow="FAQ" title="Questions clients ask before we start." highlight={["before"]} titleClassName="lg:text-5xl" description="Something not covered? Ask in the contact form below." />
           </div>
           <div className="col-span-12 lg:col-span-7 lg:col-start-6">
             <Accordion type="single" collapsible className="flex flex-col gap-3">

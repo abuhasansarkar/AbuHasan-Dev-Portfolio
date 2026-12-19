@@ -50,3 +50,5 @@ prod*.log
 # Neon CLI state (contains project/branch ids)
 .neon
 
+.env*
+!.env.example

@@ -153,7 +153,7 @@ export default async function WorkProjectPage({ params }: Props) {
           {/* Prev / next project */}
           <nav aria-label="More projects" className="mt-6 grid gap-4 border-t border-border pt-10 sm:grid-cols-2">
             {previous ? (
-              <Link href={`/work/${previous.slug}`} className="group flex items-center gap-4 rounded-2xl border border-border p-6 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link href={`/work/${previous.slug}`} className="group flex min-w-0 items-center gap-4 rounded-2xl border border-border p-6 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors group-hover:border-accent group-hover:text-accent">
                   <ArrowLeft className="size-4" aria-hidden />
                 </span>
@@ -166,7 +166,7 @@ export default async function WorkProjectPage({ params }: Props) {
               <span aria-hidden />
             )}
             {next && (
-              <Link href={`/work/${next.slug}`} className="group flex items-center gap-4 rounded-2xl border border-border p-6 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row-reverse sm:text-right">
+              <Link href={`/work/${next.slug}`} className="group flex min-w-0 items-center gap-4 rounded-2xl border border-border p-6 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row-reverse sm:text-right">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors group-hover:border-accent group-hover:text-accent">
                   <ArrowRight className="size-4" aria-hidden />
                 </span>

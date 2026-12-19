@@ -1,10 +1,21 @@
-import { CreatiqoCredit } from "@/components/portfolio/creatiqo";
-import Image from "next/image";
+import { IKImage } from "@/components/common/ik-image";
+import { getImageKitUrl, isImageKitUrl } from "@/lib/imagekit/url";
+import { isCollageCover } from "@/lib/portfolio-images";
 import { Badge } from "@/components/ui/badge";
 import { BrowserFrame } from "@/components/portfolio/browser-frame";
 import { BlockRenderer } from "@/components/content/block-renderer";
 import type { ProjectWithImages } from "@/lib/data/projects";
 import type { ContentBlock } from "@/types/content-blocks";
+
+/** Lets ImageKit resize the long screenshots; the link still opens the original. */
+function gallerySource(url: string) {
+  if (!isImageKitUrl(url)) return { src: url };
+  return {
+    src: getImageKitUrl(url, { width: 1200 }),
+    srcSet: [480, 800, 1200, 1600].map(width => `${getImageKitUrl(url, { width })} ${width}w`).join(", "),
+    sizes: "(min-width: 768px) 45vw, 92vw",
+  };
+}
 
 function Paragraphs({ text }: { text: string }) {
   if (!text) return null;
@@ -52,18 +63,17 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
       {/* Hero image */}
       <div className="mt-12 rounded-2xl border border-border bg-secondary/40 p-3 sm:p-6 lg:p-10">
         <BrowserFrame url={project.projectUrl || project.client} accent={project.accentColor}>
-          <div className={project.coverImage.startsWith("/creatiqo/") ? "relative aspect-[4/3] w-full" : "relative aspect-[16/9] w-full bg-background"}>
-            <Image src={project.coverImage} alt={`${project.title} project cover`} fill sizes="100vw" className="object-cover object-top" loading="lazy" />
+          <div className={isCollageCover(project.coverImage) ? "relative aspect-[4/3] w-full" : "relative aspect-[16/9] w-full bg-background"}>
+            <IKImage src={project.coverImage} alt={`${project.title} project cover`} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover object-top" priority />
           </div>
         </BrowserFrame>
-        {project.coverImage.startsWith("/creatiqo/") && <div className="mt-4 flex flex-wrap justify-between gap-3">
-          <CreatiqoCredit />
+        {isCollageCover(project.coverImage) && <div className="mt-4 flex justify-end">
           <a href={project.coverImage} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">View full image</a>
         </div>}
       </div>
 
       {/* Overview facts */}
-      <dl className={`mt-12 grid grid-cols-2 gap-6 border-t border-border pt-8 ${project.year ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+      <dl className={`mt-12 grid grid-cols-2 gap-6 border-t border-border pt-8 ${project.year ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
         <div>
           <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Brand</dt>
           <dd className="mt-2 font-medium">{project.client}</dd>
@@ -76,6 +86,10 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
           <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Scope</dt>
           <dd className="mt-2 font-medium">{project.category}</dd>
         </div>
+        {project.services.length > 0 && <div>
+          <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">My role</dt>
+          <dd className="mt-2 font-medium">{project.services.join(", ")}</dd>
+        </div>}
         {project.year && <div>
           <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Year</dt>
           <dd className="mt-2 font-medium">{project.year}</dd>
@@ -129,7 +143,7 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
                     </span>
                     {/* Preserve the natural proportions of uploaded screenshots. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img.url} alt={img.alt} loading="lazy" className="h-auto w-full rounded-xl border border-border" />
+                    <img {...gallerySource(img.url)} alt={img.alt} loading="lazy" decoding="async" className="h-auto w-full rounded-xl border border-border" />
                   </a>
                   {img.caption && <figcaption className="mt-3 text-sm text-muted-foreground">{img.caption}</figcaption>}
                 </figure>
@@ -137,19 +151,8 @@ export function CaseStudyBody({ project }: { project: ProjectWithImages }) {
             </div>
           </section>
         )}
-        <Block label="Design outcome">
+        <Block label="Outcome">
           <Paragraphs text={project.results} />
-        </Block>
-        <Block label="Scope of work">
-          <ul className="flex flex-wrap gap-2">
-            {project.services.map((s) => (
-              <li key={s}>
-                <Badge variant="accent" className="px-3 py-1 text-sm">
-                  {s}
-                </Badge>
-              </li>
-            ))}
-          </ul>
         </Block>
       </div>
 

@@ -3,7 +3,6 @@
 import { Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
-import { bundledProjects, catalogSlug } from "@/lib/data/project-catalog";
 import { requireSession } from "@/lib/auth/session";
 import type { ActionState } from "@/lib/admin/action-state";
 import { bool, csv, fieldErrors, int, lines, optInt, optStr, str } from "@/lib/admin/form-data";
@@ -82,10 +81,7 @@ export async function deleteProject(_prev: ActionState, fd: FormData): Promise<A
   const id = str(fd, "id");
   if (!id) return { error: "Missing project id." };
   try {
-    const row = await prisma.project.findUniqueOrThrow({ where: { id }, select: { slug: true } });
-    if (bundledProjects.some(project => project.slug === catalogSlug(row.slug))) {
-      return { error: "This project is bundled with the site. Unpublish it to hide it from the portfolio." };
-    }
+    // If the site also ships this project, its built-in version takes over (see publicCatalog).
     await prisma.project.delete({ where: { id } });
   } catch (err) {
     console.error("[admin/projects] delete failed:", err instanceof Error ? err.message : err);

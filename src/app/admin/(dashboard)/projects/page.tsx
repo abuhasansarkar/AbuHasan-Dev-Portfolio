@@ -9,6 +9,7 @@ import { Flash } from "@/components/admin/flash";
 import { PageHeader } from "@/components/admin/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { builtInProject } from "@/lib/data/project-catalog";
 import { prisma } from "@/lib/db";
 
 export default async function ProjectsPage() {
@@ -81,7 +82,9 @@ export default async function ProjectsPage() {
                       action={deleteProject}
                       id={p.id}
                       ariaLabel={`Delete ${p.title}`}
-                      confirmText={`Delete "${p.title}"? This cannot be undone.`}
+                      confirmText={builtInProject(p.slug)
+                        ? `Delete this copy of "${p.title}"? The site will show the built-in version instead. To hide the project, untick Published when editing it. This cannot be undone.`
+                        : `Delete "${p.title}"? This cannot be undone.`}
                     >
                       <Trash2 />
                     </DeleteForm>

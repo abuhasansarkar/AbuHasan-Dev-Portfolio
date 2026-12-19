@@ -18,6 +18,11 @@ export function catalogSlug(slug: string) {
   return slug === "nautisoft-wash" ? "nautisoftwash" : slug;
 }
 
+/** The version of a project that ships with the site, shown when the database has no row for it. */
+export function builtInProject(slug: string) {
+  return bundledProjects.find(project => project.slug === catalogSlug(slug));
+}
+
 // This original upload returns 404. A replacement admin upload has a different URL.
 const missingCover = "https://ik.imagekit.io/abuhasansarkar/Developer-Portfolio/1789390733337-95a4cfbd_HJ5UomV021.jpg";
 

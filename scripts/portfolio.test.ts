@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { randomBytes } from "node:crypto";
 import { projects } from "../prisma/seed-data/projects";
-import { bundledProjects, publicCatalog } from "../src/lib/data/project-catalog";
+import { builtInProject, bundledProjects, publicCatalog } from "../src/lib/data/project-catalog";
 import { isCollageCover, portfolioImage } from "../src/lib/portfolio-images";
 
 test("legacy production rows keep custom uploads and expose all bundled galleries", () => {
@@ -17,6 +17,11 @@ test("legacy production rows keep custom uploads and expose all bundled gallerie
   assert.equal(catalog.flatMap(p => p.images).length, 44);
   assert.equal(catalog.find(p => p.slug === "trenchless-today")?.coverImage, "/custom.jpg");
   assert.equal(catalog.find(p => p.slug === "nautisoft-wash")?.coverImage, "/projects/nautisoftwash.png");
+  // Deleting a demo copy leaves the built-in version in its place.
+  const remaining = publicCatalog(legacy.filter(p => p.slug !== "nautisoft-wash"), []);
+  assert.equal(remaining.length, 31);
+  assert.deepEqual(remaining.find(p => p.slug === "nautisoftwash"), builtInProject("nautisoft-wash"));
+  assert.equal(builtInProject("my-own-project"), undefined);
   assert.ok(!publicCatalog([], ["better-career"]).some(p => p.slug === "better-career"));
   assert.equal(publicCatalog(bundledProjects, []).flatMap(p => p.images).length, 44);
   // Rows seeded with the old local gallery paths switch to the uploads instead of showing each picture twice.

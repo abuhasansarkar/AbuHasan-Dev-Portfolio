@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { Footer } from "@/components/footer/footer";
@@ -8,6 +8,7 @@ import { CaseStudyBody } from "@/components/case-study/case-study-body";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/data/projects";
+import { catalogSlug } from "@/lib/data/project-catalog";
 import { getPublishedPosts } from "@/lib/data/posts";
 import { getSiteSettings } from "@/lib/settings/get-settings";
 import { siteConfig } from "@/lib/site";
@@ -58,7 +59,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function WorkProjectPage({ params }: Props) {
   const { slug } = await params;
   const [project, all, settings, posts] = await Promise.all([loadProject(slug), getPublishedProjects(), getSiteSettings(), getPublishedPosts()]);
-  if (!project) notFound();
+  if (!project) {
+    // Old address of a project whose database copy was deleted.
+    const current = catalogSlug(slug);
+    if (current !== slug && all.data.some((p) => p.slug === current)) permanentRedirect(`/work/${current}`);
+    notFound();
+  }
 
   const siblings = all.data ?? [];
   const position = siblings.findIndex((p) => p.slug === project.slug);

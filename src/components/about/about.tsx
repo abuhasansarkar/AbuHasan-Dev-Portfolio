@@ -11,22 +11,17 @@ export function About({ about, profile }: AboutProps) {
   return (
     <Section id="about" aria-labelledby="about-title">
       <div className="container-x">
-        <div className="grid grid-cols-12 gap-x-6 gap-y-12">
+        <SectionHeading id="about-title" number="01" eyebrow="Who I am" title={about.headline} highlight={["business", "tools"]} description={about.intro} />
+
+        <div className="mt-8 grid grid-cols-12 gap-x-6 gap-y-10 lg:mt-12">
           <div className="col-span-12 lg:col-span-7">
-            <SectionHeading id="about-title" number="01" eyebrow="Who I am" title={about.headline} highlight={["business", "tools"]} />
+            <Reveal stagger={0.12} className="flex flex-col gap-5 text-base leading-relaxed text-muted-foreground">
+              {about.body.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </Reveal>
 
-            <div className="mt-10 grid gap-8 md:grid-cols-12">
-              <Reveal as="p" className="md:col-span-12 text-lg leading-relaxed text-foreground md:text-xl">
-                {about.intro}
-              </Reveal>
-              <Reveal stagger={0.12} className="md:col-span-12 flex flex-col gap-5 text-base leading-relaxed text-muted-foreground">
-                {about.body.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </Reveal>
-            </div>
-
-            <Reveal className="mt-10" delay={0.1}>
+            <Reveal className="mt-8" delay={0.1}>
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Focus areas</p>
               <ul className="flex flex-wrap gap-2.5">
                 {about.focusAreas.map((area) => (

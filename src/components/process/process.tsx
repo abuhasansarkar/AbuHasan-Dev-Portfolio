@@ -41,21 +41,19 @@ export function Process() {
   }, []);
 
   return (
-    <section id="process" ref={scope} data-section="process" className="relative scroll-mt-20 border-t border-border/70 lg:min-h-dvh lg:overflow-hidden" aria-labelledby="process-title">
-      <div className="container-x pt-20 md:pt-28 lg:pt-24">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading id="process-title" number="06" eyebrow="How I work" title="A clear process. No surprises." highlight={["clear"]} description="Six steps from first call to launch. You always know what is happening, what comes next and what you will receive." />
-          <Reveal className="hidden lg:block" delay={0.2}>
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">Scroll to move through the steps</p>
-            <div className="mt-3 h-px w-64 overflow-hidden bg-border">
-              <div data-progress className="h-full w-full origin-left scale-x-0 bg-accent" />
-            </div>
-          </Reveal>
-        </div>
+    <section id="process" ref={scope} data-section="process" className="relative scroll-mt-20 border-t border-border/70 lg:flex lg:min-h-dvh lg:flex-col lg:justify-center lg:overflow-hidden" aria-labelledby="process-title">
+      <div className="container-x pt-12 md:pt-16 lg:pt-24">
+        <SectionHeading id="process-title" number="06" eyebrow="How I work" title="A clear process. No surprises." highlight={["clear"]} description="Six steps from first call to launch. You always know what is happening, what comes next and what you will receive." />
+        <Reveal className="mt-8 hidden items-center gap-6 lg:flex" delay={0.2}>
+          <p className="shrink-0 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">Scroll to move through the steps</p>
+          <div className="h-px flex-1 overflow-hidden bg-border">
+            <div data-progress className="h-full w-full origin-left scale-x-0 bg-accent" />
+          </div>
+        </Reveal>
       </div>
 
       {/* Desktop: horizontal track */}
-      <div data-stage className="container-x mt-16 hidden pb-24 lg:block">
+      <div data-stage className="container-x mt-8 hidden pb-12 lg:block">
         <div data-track className="flex w-max gap-6 will-change-transform">
           {processSteps.map((step, i) => (
             <StepCard key={step.title} step={step} index={i} className="w-[440px] xl:w-[480px]" />
@@ -81,7 +79,7 @@ export function Process() {
       </div>
 
       {/* Mobile / tablet: vertical timeline */}
-      <div className="container-x mt-14 pb-20 md:pb-28 lg:hidden">
+      <div className="container-x mt-8 pb-12 md:pb-16 lg:hidden">
         <ol className="relative flex flex-col gap-6 border-l border-border/70 pl-8">
           {processSteps.map((step, i) => (
             <Reveal as="li" key={step.title} className="relative" delay={0.05}>

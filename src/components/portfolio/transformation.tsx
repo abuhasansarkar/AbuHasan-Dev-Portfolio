@@ -11,19 +11,18 @@ export function Transformation() {
   return (
     <Section id="transformation" aria-labelledby="transformation-title" className="border-t border-border/70">
       <div className="container-x">
-        <div className="grid grid-cols-12 items-start gap-x-6 gap-y-12">
-          <div className="col-span-12 lg:col-span-4">
-            <SectionHeading
-              id="transformation-title"
-              number="05"
-              eyebrow="Transformation"
-              title="One page, two design approaches."
-              highlight={["design"]}
-              description="Move the slider to compare two example layouts and see how spacing, contrast and button placement change the page."
-              titleClassName="lg:text-5xl"
-            />
+        <SectionHeading
+          id="transformation-title"
+          number="05"
+          eyebrow="Transformation"
+          title="One page, two design approaches."
+          highlight={["design"]}
+          description="Move the slider to compare two example layouts and see how spacing, contrast and button placement change the page."
+        />
 
-            <Reveal stagger={0.1} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="mt-8 grid grid-cols-12 items-center gap-x-6 gap-y-8 lg:mt-12">
+          <div className="col-span-12 lg:col-span-4">
+            <Reveal stagger={0.1} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
               <div className="rounded-3xl border border-destructive/30 bg-destructive/5 p-6 backdrop-blur-xs shadow-xs transition-all duration-300 hover:border-destructive/50">
                 <div className="flex items-center justify-between mb-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.25em] text-destructive">Before</p>

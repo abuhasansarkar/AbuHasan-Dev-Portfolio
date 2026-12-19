@@ -17,7 +17,7 @@ export function Work({ projects, error }: { projects: ProjectWithImages[]; error
           description="Client projects across service businesses, education, health and technology. Open any project for the full case study."
         />
         {projects.length === 0 ? (
-          <EmptyState className="mt-14" title={error ? "Projects are temporarily unavailable" : "No projects published yet"} description={error ? "Please try again in a moment or contact me directly." : "Contact me to discuss your project."} />
+          <EmptyState className="mt-8 lg:mt-12" title={error ? "Projects are temporarily unavailable" : "No projects published yet"} description={error ? "Please try again in a moment or contact me directly." : "Contact me to discuss your project."} />
         ) : (
           <WorkGrid projects={projects} />
         )}

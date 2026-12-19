@@ -252,7 +252,7 @@ html.lenis body {
 }
 
 @utility section-y {
-  @apply py-20 md:py-28 lg:py-36;
+  @apply py-12 md:py-12 lg:py-16;
 }
 
 @utility text-balance {

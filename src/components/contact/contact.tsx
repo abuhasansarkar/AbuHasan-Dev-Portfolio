@@ -24,7 +24,7 @@ export function Contact({
   const role = profile?.role || "Full-Stack Web Developer & WordPress Specialist";
 
   return (
-    <Section id="contact" aria-labelledby="contact-title" className="relative py-20 sm:py-28 lg:py-36 overflow-hidden border-t border-border/70">
+    <Section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-border/70">
       {/* Decorative Warm Ambient Glow */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--accent)/0.12),transparent_65%)]" aria-hidden />
 
@@ -60,15 +60,15 @@ export function Contact({
       <div className="container-x relative z-10">
         <Reveal y={24}>
           {/* Main Card Container */}
-          <div className="relative mx-auto w-full max-w-6xl rounded-[32px] sm:rounded-[40px] bg-card/90 text-foreground shadow-[0_30px_90px_-20px_hsl(var(--foreground)/0.12)] p-7 sm:p-10 md:p-12 lg:p-16 border border-border/80 backdrop-blur-xl grain shine-on-hover">
+          <div className="relative mx-auto w-full max-w-6xl rounded-[32px] sm:rounded-[40px] bg-card/90 text-foreground shadow-[0_30px_90px_-20px_hsl(var(--foreground)/0.12)] p-7 sm:p-10 lg:p-12 border border-border/80 backdrop-blur-xl grain shine-on-hover">
             {/* Header Area */}
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between pb-10 border-b border-border/60">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between pb-8 border-b border-border/60">
               <div>
                 <h2 id="contact-title" className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
                   {contact.headline}
                 </h2>
               </div>
-              <p className="max-w-md text-sm sm:text-base text-muted-foreground lg:text-right leading-relaxed">
+              <p className="max-w-md text-sm sm:text-base text-muted-foreground leading-relaxed">
                 {contact.body}
               </p>
             </div>

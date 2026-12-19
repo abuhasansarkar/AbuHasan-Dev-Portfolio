@@ -11,23 +11,19 @@ export function Services({ services, error }: { services: Service[]; error?: boo
   return (
     <Section id="services" aria-labelledby="services-title" className="border-t border-border/70">
       <div className="container-x">
-        <div className="grid grid-cols-12 gap-6">
-          <div className="col-span-12 lg:col-span-8">
-            <SectionHeading
-              id="services-title"
-              number="02"
-              eyebrow="What I build"
-              title="Everything a website needs to win attention and keep it."
-              highlight={["win", "keep"]}
-              description="From strategy and design to WordPress, WooCommerce, no-code and custom development, each service is delivered with performance, SEO and conversion in mind."
-            />
-          </div>
-        </div>
+        <SectionHeading
+          id="services-title"
+          number="02"
+          eyebrow="What I build"
+          title="Everything a website needs to win attention and keep it."
+          highlight={["win", "keep"]}
+          description="From strategy and design to WordPress, WooCommerce, no-code and custom development, each service is delivered with performance, SEO and conversion in mind."
+        />
 
         {services.length === 0 ? (
-          <EmptyState className="mt-14" title={error ? "Services are temporarily unavailable" : "No services published yet"} description={error ? "Please try again in a moment or contact me directly." : "Contact me to discuss your project."} />
+          <EmptyState className="mt-8 lg:mt-12" title={error ? "Services are temporarily unavailable" : "No services published yet"} description={error ? "Please try again in a moment or contact me directly." : "Contact me to discuss your project."} />
         ) : (
-          <Reveal stagger={0.08} className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-20 xl:grid-cols-3">
+          <Reveal stagger={0.08} className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-12 xl:grid-cols-3">
             {services.map((service, i) => (
               <div
                 key={service.id}

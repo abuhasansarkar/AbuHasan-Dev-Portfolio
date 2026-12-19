@@ -8,14 +8,14 @@ const STAT_ICONS = [Code2, Award, Users, Gauge];
 export function Stats({ stats }: { stats: SiteSettings["stats"] }) {
   if (stats.length === 0) return null;
   return (
-    <div className="container-x pb-20 md:pb-28 lg:pb-36" aria-label="Key figures">
+    <div className="container-x pb-12 md:pb-16 lg:pb-20" aria-label="Key figures">
       <Reveal stagger={0.1} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat, i) => {
           const Icon = STAT_ICONS[i % STAT_ICONS.length] ?? Code2;
           return (
             <div
               key={stat.label}
-              className="group relative flex min-h-48 flex-col justify-between rounded-2xl border border-border/80 bg-card/70 p-7 backdrop-blur-md shadow-xs transition-all duration-300 ease-[var(--ease-standard)] hover:-translate-y-1 hover:border-accent/40 hover:bg-card hover:shadow-[0_12px_32px_-8px_hsl(var(--accent)/0.15)] accent-top-line shine-on-hover"
+              className="group relative flex min-h-40 flex-col justify-between rounded-2xl border border-border/80 bg-card/70 p-7 backdrop-blur-md shadow-xs transition-all duration-300 ease-[var(--ease-standard)] hover:-translate-y-1 hover:border-accent/40 hover:bg-card hover:shadow-[0_12px_32px_-8px_hsl(var(--accent)/0.15)] accent-top-line shine-on-hover"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-semibold text-accent/80 tracking-wider">

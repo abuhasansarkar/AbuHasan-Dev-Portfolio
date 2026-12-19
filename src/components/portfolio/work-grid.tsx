@@ -101,7 +101,7 @@ export function WorkGrid({ projects }: { projects: ProjectWithImages[] }) {
       {/* Projects Grid */}
       <motion.div
         layout
-        className="mt-12 grid grid-cols-1 gap-x-8 gap-y-16 lg:mt-16 lg:grid-cols-12 lg:gap-y-24"
+        className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 lg:mt-10 lg:grid-cols-12 lg:gap-y-16"
       >
         <AnimatePresence initial={false} mode="popLayout">
           {filteredProjects.map((project, i) => {

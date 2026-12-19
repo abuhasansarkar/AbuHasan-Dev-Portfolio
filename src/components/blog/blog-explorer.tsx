@@ -65,7 +65,7 @@ export function BlogExplorer({ posts, categories }: { posts: PostWithCategory[];
   return (
     <>
       {/* Controls */}
-      <Reveal className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" delay={0.1}>
+      <Reveal className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between" delay={0.1}>
         <div role="tablist" aria-label="Filter by category" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
           {[{ slug: "all", name: "All" }, ...usedCategories].map((c) => (
             <button

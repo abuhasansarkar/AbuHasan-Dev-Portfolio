@@ -9,19 +9,19 @@ export function Expertise({ name }: { name: string }) {
   return (
     <Section id="expertise" aria-labelledby="expertise-title" className="overflow-hidden border-t border-border/70">
       <div className="container-x">
-        <div className="grid grid-cols-12 items-center gap-x-6 gap-y-14">
-          <div className="col-span-12 lg:col-span-5">
-            <SectionHeading
-              id="expertise-title"
-              number="03"
-              eyebrow="Expertise"
-              title="The right tool for the job, not the same tool for every job."
-              highlight={["right", "tool"]}
-              description="WordPress when editors need control. Framer or Webflow when speed and motion matter. Custom code when performance and complexity demand it."
-            />
+        <SectionHeading
+          id="expertise-title"
+          number="03"
+          eyebrow="Expertise"
+          title="The right tool for the job, not the same tool for every job."
+          highlight={["right", "tool"]}
+          description="WordPress when editors need control. Framer or Webflow when speed and motion matter. Custom code when performance and complexity demand it."
+        />
 
-            {/* Mobile / tablet: grouped chips */}
-            <div className="mt-12 flex flex-col gap-8 lg:hidden">
+        <div className="mt-8 grid grid-cols-12 items-center gap-x-6 lg:mt-12">
+          <div className="col-span-12 lg:col-span-5">
+            {/* Grouped chips */}
+            <div className="flex flex-col gap-8">
               {techGroups.map((group) => (
                 <div key={group.id}>
                   <p className="mb-3 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
@@ -44,7 +44,7 @@ export function Expertise({ name }: { name: string }) {
             </div>
           </div>
 
-          {/* Desktop: orbit + legend (the stage owns its own container query) */}
+          {/* Desktop: orbit (the stage owns its own container query) */}
           <div className="col-span-12 hidden lg:col-span-7 lg:block">
             <Reveal scale={0.96} duration={1.4}>
               <Parallax strength={10}>

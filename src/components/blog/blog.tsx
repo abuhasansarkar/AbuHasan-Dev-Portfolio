@@ -11,7 +11,7 @@ export function Blog({ number, posts, categories, error }: { number: string; pos
       <div className="container-x">
         <SectionHeading id="blog-title" number={number} eyebrow="Insights" title="Practical notes on websites that work." highlight={["work."]} description="Short, useful articles on WordPress, design, UX, SEO and performance, written for business owners and agencies." />
         {posts.length === 0 ? (
-          <EmptyState className="mt-14" title={error ? "Articles are temporarily unavailable" : "No articles published yet"} description={error ? "The database could not be reached. Please refresh in a moment." : "Publish posts from the admin dashboard to show them here."} />
+          <EmptyState className="mt-8 lg:mt-12" title={error ? "Articles are temporarily unavailable" : "No articles published yet"} description={error ? "The database could not be reached. Please refresh in a moment." : "Publish posts from the admin dashboard to show them here."} />
         ) : (
           <BlogExplorer posts={posts} categories={categories} />
         )}
